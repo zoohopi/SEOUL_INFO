@@ -112,7 +112,7 @@ section:not(.hero){padding:clamp(76px,9vw,146px) 0}h2{font-size:clamp(35px,4vw,5
   .audience li:nth-child(n+3){border-top:1px solid var(--line)}
   .audience svg{width:110px;margin:12px 0 18px}
 }
-#season{background:linear-gradient(180deg,#fff5f5,#fff);text-align:center}
+#season{background:linear-gradient(180deg,#fff 0%,#fff7f7 35%,#fff0f2 53%,#fff8f9 70%,#fff 100%);text-align:center}
 #season .label{justify-content:center}
 #season .season-forecast h2{font-size:clamp(22px,2.5vw,36px)}
 .season-total{
@@ -126,12 +126,12 @@ section:not(.hero){padding:clamp(76px,9vw,146px) 0}h2{font-size:clamp(35px,4vw,5
 #season .season-difference{font-size:clamp(18px,2vw,27px);color:var(--ink);text-wrap:balance}
 .season-difference strong{color:#cc1034;white-space:nowrap;background:linear-gradient(transparent 72%,#ffdae0 72%)}
 .season-forecast small{max-width:660px;margin:18px auto 0;color:#696970;text-wrap:balance}
-.season-prompt{border-top:1px solid var(--line);margin-top:56px;padding-top:52px}
+.season-prompt{margin-top:clamp(64px,7vw,108px)}
 .season-prompt h2{font-size:clamp(24px,4vw,58px);line-height:1.3;text-wrap:balance}
 .season-prompt p{margin-inline:auto;max-width:680px;text-wrap:balance}
 @media(max-width:780px){
   .season-prompt h2{font-size:clamp(22px,6.7vw,40px)}
-  .season-prompt{margin-top:36px;padding-top:36px}
+
 }
 #comments .reviews{margin:0;padding:0;border:0}
 @media(max-width:780px){.offer{display:block;padding:24px;margin-top:38px}.offer .btn{width:fit-content;margin-top:16px}}
@@ -164,7 +164,7 @@ section:not(.hero){padding:clamp(76px,9vw,146px) 0}h2{font-size:clamp(35px,4vw,5
 .market-cost{margin:0}
 .market-cost div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 0;border-top:1px solid var(--line)}
 .market-cost dd{margin:0;font-size:clamp(20px,3vw,32px);font-weight:800}
-#pricing{padding-top:0}
+#pricing{display:flow-root;padding-top:0}
 #pricing .offer{display:flex;flex-direction:column;align-items:center;gap:22px;margin:0;padding:100px 0;text-align:center;background:transparent;border-radius:0}
 #pricing .offer .btn{margin-top:0}
 #pricing .offer h2 em{font-size:1.32em;white-space:nowrap}
@@ -184,7 +184,12 @@ section:not(.hero){padding:clamp(76px,9vw,146px) 0}h2{font-size:clamp(35px,4vw,5
 .demo-query b{min-height:1.4em;font-size:18px}
 .search-demo figcaption{margin-top:13px;font-size:14px;color:#585860}
 .demo-result.pending{opacity:0;transform:translateY(7px)}
-@media(max-width:370px){.comparison summary{position:relative;display:block;font-size:16px;padding-right:31px;word-break:normal;overflow-wrap:anywhere}.comparison summary:after{position:absolute;right:0;top:25px}#pricing table{overflow-wrap:anywhere}}
+.comparison summary{align-items:center}
+.comparison summary:after{flex:0 0 26px;text-align:center;line-height:1}
+@media(max-width:480px){
+  .comparison summary{font-size:clamp(14px,4.35vw,18px);gap:6px;text-wrap:balance}
+  #pricing table{overflow-wrap:anywhere}
+}
 #why .split{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,6vw,92px)}
 .search-demo{background:#fbfaf8}
 .demo-query span{border-right:1px solid #e7d9d8;padding-right:12px}
@@ -227,179 +232,6 @@ section:not(.hero){padding:clamp(76px,9vw,146px) 0}h2{font-size:clamp(35px,4vw,5
 #cost .cost-unit{color:var(--ink)}
 #cost .market-cost dd{font-size:clamp(18px,2.25vw,29px);font-weight:800;white-space:nowrap}
 
-.package-board{
-  display:grid;
-  container-type:inline-size;
-  margin-top:28px;
-  width:100%;
-  max-width:490px;
-  aspect-ratio:1.49;
-  border-radius:22px;
-  overflow:hidden;
-  background:#fff;
-  box-shadow:0 12px 32px #2420290d,0 0 0 1px #1717190c;
-}
-.package-visual{
-  grid-area:1/1;
-  min-width:0;
-  opacity:0;
-  visibility:hidden;
-  transform:translateY(8px);
-  transition:opacity .32s,transform .32s,visibility .32s;
-  padding:5cqw;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-}
-.package-visual.active{opacity:1;visibility:visible;transform:none}
-.package-visual img,.package-visual video{display:block;object-fit:cover;min-width:0}
-.package-visual figcaption{font-size:3.2cqw;color:var(--red);font-weight:750}
-.pkg-films{
-  padding:0;
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  align-items:center;
-  gap:1.4cqw;
-  background:#18171a;
-}
-.pkg-films>*{width:100%;height:58cqw;border-radius:2.5cqw}
-.pkg-films video{height:67cqw;border-radius:0}
-.pkg-films img{opacity:.83}
-.pkg-story strong{display:block;font-size:5.3cqw;line-height:1.3}
-.package-board{position:relative;transition:aspect-ratio .32s ease}
-.package-board:has(.pkg-profile.active){aspect-ratio:513/257;background:#0b0b0b}
-.package-board:has(.pkg-story.active){aspect-ratio:1.58}
-.package-board:has(.pkg-ai.active){aspect-ratio:1.3}
-.package-visual:not(.active){position:absolute;inset:0;width:100%;pointer-events:none}
-.pkg-profile{position:relative;padding:6cqw;display:grid;grid-template-columns:29cqw 1fr;align-items:center;gap:5cqw;background:#0b0b0b;color:#fff}
-.profile-avatar{display:block;width:29cqw;aspect-ratio:1;border-radius:50%;background:url("assets/package-rednote-profile.png") 5.9% 43.6% / 329% auto no-repeat}
-.profile-copy{display:grid;gap:1.35cqw;letter-spacing:0;line-height:1.3;font-size:3.1cqw}
-.profile-name{font-size:4.6cqw;line-height:1.2}
-.profile-id,.profile-stats{color:#ccc;font-size:2.75cqw}
-.profile-id{--delay:.34s}
-.profile-name{--delay:.22s}
-.profile-intro{--delay:.47s}
-.profile-topics{--delay:.6s}
-.profile-invite{--delay:.73s}
-.profile-stats{--delay:.86s}
-@media(prefers-reduced-motion:no-preference){
-  .pkg-profile.active .profile-copy > *{animation:profile-line .36s ease-out var(--delay,0s) both}
-  .pkg-profile.active .profile-avatar{animation:profile-photo .5s cubic-bezier(.18,.88,.27,1.22) both}
-}
-@keyframes profile-photo{from{opacity:0;transform:scale(.58)}to{opacity:1;transform:none}}
-@keyframes profile-line{from{opacity:0;transform:translateX(3%)}to{opacity:1;transform:none}}
-.pkg-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw}
-.pkg-shots img{width:100%;height:27cqw;border-radius:2cqw}
-.pkg-shots img{height:22cqw;margin-bottom:1.3cqw}
-.pkg-cta-preview{position:relative}.pkg-cta-preview span{position:absolute;bottom:3cqw;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:20px;background:#171719;color:#fff;padding:1cqw 1.6cqw;font-size:2.35cqw}
-.pkg-shots{text-align:center;font-size:3cqw;font-weight:650}
-.pkg-ai{background:#eeedf2}
-.pkg-prompt,.pkg-reply{border-radius:4cqw;font-size:3.4cqw;font-weight:600;line-height:1.45;padding:3cqw 4cqw}
-.pkg-prompt{background:#212124;color:white;align-self:flex-end;display:flex;align-items:center;gap:3cqw;border-bottom-right-radius:.5cqw}
-.pkg-prompt img{width:16cqw;height:16cqw;border-radius:2cqw}
-.pkg-reply{background:white;align-self:flex-start;color:#66646a;border-bottom-left-radius:.5cqw}
-.pkg-reply strong{display:block;color:var(--ink);font-size:4cqw;letter-spacing:0;margin-bottom:1cqw}
-.pkg-ai{padding:3cqw 4cqw;gap:2.5cqw;justify-content:center}
-.pkg-ai :is(.pkg-prompt,.pkg-reply){font-size:2.65cqw;padding:1.5cqw 2.5cqw}
-.pkg-ai .pkg-prompt img{width:9cqw;height:9cqw}
-.pkg-ai .pkg-reply strong{font-size:3.15cqw;margin-bottom:.3cqw}
-.pkg-ai .pkg-plan-reply{border:1.5px solid var(--red);background:#fff7f8;color:var(--ink)}
-.pkg-ai .pkg-plan-reply strong,.pkg-plan-reply b{color:#c81032}
-.pkg-pdf span{font-weight:800;background:#ed173b;border-radius:1cqw;padding:.6cqw 1.2cqw}
-#package .service{
-  display:block;
-  padding:0;
-  transition:background-color .3s;
-  --inset:clamp(20px,3.5vw,50px);
-}
-#package .service.active{background:#ffe9ed}
-.pkg-toggle{width:100%;display:block;padding:28px var(--inset);text-align:left}
-.pkg-toggle:focus-visible{outline:2px solid var(--red);outline-offset:-3px}
-.pkg-title{display:flex;align-items:center;gap:18px}
-.pkg-title b{font-size:17px}
-.pkg-title strong{font-size:clamp(21px,1.9vw,29px);line-height:1.25;letter-spacing:-.05em}
-.pkg-title::after{content:"+";margin-left:auto;color:#68666c;font:300 26px/1 Arial}
-.pkg-toggle[aria-expanded=true] .pkg-title::after{content:"−"}
-.pkg-steps{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  margin-top:24px;
-  text-align:center;
-}
-.pkg-step{
-  position:relative;
-  display:grid;
-  justify-items:center;
-  gap:8px;
-  font-size:clamp(14px,1.1vw,17px);
-  color:#44434a;
-  font-weight:600;
-}
-.pkg-step svg{width:35px;height:35px;color:var(--ink);transition:color .3s,transform .3s}
-.service.active .pkg-step svg{color:var(--red);transform:translateY(-2px)}
-.pkg-step+.pkg-step::before{
-  content:"";
-  position:absolute;
-  left:-4px;
-  top:15px;
-  width:8px;
-  height:8px;
-  border:solid #b6b4bc;
-  border-width:1.5px 1.5px 0 0;
-  transform:rotate(45deg);
-}
-#package .service p{margin:0;padding:0 var(--inset) 26px;font-size:16px;line-height:1.65}
-@media(max-width:1050px){
-  #package .service{--inset:18px}
-}
-@media(max-width:780px){
-  .package-aside{display:contents}
-  .package-board{position:sticky;top:67px;z-index:2;margin:20px auto 16px;max-width:min(460px,49svh)}
-  .pkg-toggle{padding-block:21px}
-  .pkg-title{gap:12px}
-  .pkg-steps{margin-top:19px}
-  .pkg-step{font-size:clamp(12px,3.4vw,15px)}
-  .pkg-step svg{width:30px;height:30px}
-  #package .service{--inset:clamp(8px,3vw,18px)}
-  #package .service p{font-size:15px}
-}
-@media(max-height:700px) and (min-width:781px){
-  .package-aside{top:85px}
-  .package-board{max-width:50vh;margin-top:16px}
-}
-html:has(.package-scroll){overflow-anchor:none}
-.js .package-scroll{--pin-top:max(78px, calc((100svh - var(--package-height, 675px) + 70px) / 2));--step-length:44svh;min-height:calc(var(--package-height, 650px) + 4 * var(--step-length))}
-.js .package-flow{position:sticky;top:var(--pin-top)}
-.js .package-aside{position:static}
-#package .service.active{background:#171719}
-#package .service.active :is(.pkg-title b,.pkg-title strong){color:#ff526d}
-#package .service.active :is(.pkg-step,.pkg-step svg,.pkg-title::after){color:#fff}
-#package .service.active p{color:#eee}
-#package .pkg-toggle{padding-block:16px}
-#package .pkg-steps{margin-top:12px}
-#package .pkg-title::after{content:none}
-#package .service p{padding-bottom:16px}
-@media(max-width:780px){
-  html:has(.package-scroll){overflow-anchor:none}
-.js .package-scroll{--pin-top:62px}
-  #package .package-heading h2{font-size:clamp(23px,4.5vh,34px)}
-  #package .package-heading p{margin-top:4px;font-size:14px}
-  #package .package-board{max-width:min(360px,38svh);margin:8px auto}
-  #package .pkg-toggle{padding-block:9px}
-  #package .pkg-title strong{font-size:17px}
-  #package .pkg-steps{margin-top:4px}
-  #package .pkg-step{gap:3px;line-height:1.25}
-  #package .pkg-step svg{width:22px;height:22px}
-  #package .pkg-step+.pkg-step::before{top:8px}
-  #package .service p{font-size:13px;padding-bottom:8px}
-  #package .service:not(.active) .pkg-steps{display:none}
-}
-.package-descriptions{width:100%;max-width:490px;margin-top:16px}
-.package-descriptions p{font-size:16px;line-height:1.6;color:#44434a}
-@media(max-width:780px){
-  .package-descriptions{margin:0 auto 10px}
-  .package-descriptions p{font-size:13px;line-height:1.45}
-}
 .faq-layout{display:grid;grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr);gap:clamp(28px,6vw,88px);align-items:start}
 .faq-contact{display:inline-flex;gap:8px;margin-top:22px;color:#a80e33;font-weight:750;text-decoration:underline;text-underline-offset:4px}
 .faq-list{display:grid;gap:10px}
@@ -511,12 +343,12 @@ html:has(.package-scroll){overflow-anchor:none}
   .reaction-phone{width:190px;border-width:5px;border-radius:28px}
   .reaction-phone::before{height:13px}
   .reactions{position:relative;inset:auto;margin-top:-56px;grid-template-rows:auto;gap:15px}
-  .reaction{width:min(93%,510px);padding:16px}
+  .reaction{padding:16px}
   .reaction [lang]{font-size:16px}
   .reaction p{font-size:15px;overflow-wrap:anywhere}
 }
 @media(max-width:420px){
-  .reaction{width:96%;padding:14px}
+  .reaction{padding:14px}
   .reaction p{font-size:14px}
   .reaction [lang]{font-size:15px}
 }
@@ -528,20 +360,13 @@ html:has(.package-scroll){overflow-anchor:none}
 .hero h1 .hero-tourists{display:block;color:var(--red);font-size:calc(16.5cqw + 3px);line-height:1.25;letter-spacing:-.034em;text-align:center;white-space:nowrap;margin:0 0 .12em}
 .visitor-question .visitor-revenue{font-size:1em;white-space:nowrap}
 .reaction:nth-child(1) p{font-size:clamp(11px,1.05vw,15px)}
-.reaction:nth-child(2) [lang]{font-size:clamp(11px,3.05vw,16px);white-space:nowrap}
-.reaction:nth-child(2) p{font-size:clamp(11px,3.05vw,16px);white-space:nowrap}
+.reaction:nth-child(2) [lang],.reaction:nth-child(2) p{font-size:clamp(14px,1.52vw,16px);white-space:nowrap}
 .reaction:nth-child(3) p{white-space:nowrap;font-size:clamp(12px,1.15vw,16px)}
 .reaction:nth-child(4) p{white-space:nowrap;font-size:clamp(11px,2.9vw,16px)}
 .reaction:nth-child(4) [lang]{white-space:nowrap;font-size:clamp(13px,1.35vw,20px)}
-@media(max-width:980px){
-
-}
-@media(max-width:420px){
-  .reaction:nth-child(1) p{font-size:clamp(9px,2.8vw,12px);white-space:nowrap}
-}
-.reaction{width:max-content;max-width:100%;grid-template-columns:auto auto;padding-inline:40px}
 @media(min-width:981px){
   .reactions{grid-template-columns:minmax(0,42fr) 16fr minmax(0,42fr)}
+  .reaction{padding-inline:clamp(18px,calc(6vw - 41px),40px)}
   .reaction:nth-child(odd){grid-column:1;justify-self:end}
   .reaction:nth-child(even){grid-column:3;justify-self:start}
   .reaction:nth-child(1){grid-row:1}
@@ -550,7 +375,28 @@ html:has(.package-scroll){overflow-anchor:none}
   .reaction:nth-child(4){grid-row:4}
   .reaction:first-child [lang]{max-width:11em}
 }
-@media(max-width:420px){.reaction{padding-inline:24px}}
+@media(max-width:980px){
+  .reactions{grid-template-columns:minmax(0,1fr)}
+  .reaction{
+    --gutter:clamp(9px,2.75vw,16px);
+    padding-inline:clamp(13px,4.6vw,40px);
+    max-width:min(100%,510px);
+  }
+  .reaction-original{min-width:0;padding-right:var(--gutter)}
+  .reaction p{padding-left:var(--gutter);overflow-wrap:normal}
+  .reaction:first-child [lang]{max-width:10em;font-size:clamp(13px,3.75vw,17px)}
+  .reaction:nth-child(1) p{font-size:clamp(12px,3.2vw,14px)}
+  .reaction:nth-child(2) [lang],.reaction:nth-child(2) p,
+  .reaction:nth-child(3) p,.reaction:nth-child(4) p{font-size:clamp(12px,3.48vw,16px)}
+  .reaction:nth-child(4) [lang]{font-size:clamp(13px,3.9vw,17px)}
+  .reaction button{font-size:clamp(11px,3vw,13px)}
+  .comment-emoji{width:1em;height:1em}
+}
+@media(max-width:370px){
+  .reaction:nth-child(1) p br{display:none}
+  .reaction:nth-child(1) p{max-width:12em;text-wrap:balance}
+  .reaction:nth-child(4) p{font-size:11.5px}
+}
 @media (prefers-reduced-motion:no-preference){
   .js .reveal.text-entry{
     transform:translateY(20px);
@@ -570,12 +416,306 @@ html:has(.package-scroll){overflow-anchor:none}
   from{opacity:0;translate:0 12px}
   to{opacity:1;translate:0 0}
 }
+/* 샤오홍슈 소개 */
+.rn-intro{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.rn-intro h2{font-size:clamp(32px,3.6vw,55px)}
+.rn-intro p{max-width:27em}
+.rn-intro .rn-summary{max-width:none;font-size:clamp(12px,3.65vw,18px)}
+@media(max-width:980px){.rn-intro .rn-summary{font-size:clamp(12px,3.65vw,15px)}}
+.rn-analogy{display:flex;align-items:center;justify-content:space-between;margin-top:40px;text-align:center}
+.rn-analogy div{display:grid;justify-items:center;font-weight:700;font-size:clamp(14px,1.25vw,18px)}
+.rn-analogy strong{font-size:clamp(12px,1vw,15px);font-weight:500;color:#62626b}
+.rn-analogy i{font:500 23px Arial;color:#919198}
+.rn-logo{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;margin-bottom:12px;color:white}
+.rn-insta{background:linear-gradient(45deg,#ffbe47,#fa3857 46%,#8434c3);position:relative}
+.rn-insta:before,.rn-insta:after{content:"";position:absolute;border:3px solid white;width:30px;height:30px;border-radius:11px}
+.rn-insta:after{width:12px;height:12px;border-radius:50%;box-shadow:9px -9px 0 -7px white}
+.rn-naver{background:#03c75a;font:1000 32px Arial}
+.rn-red{background:var(--red);font-size:15px;letter-spacing:-1px}
+.rn-demo{min-width:0}
+.rn-screen{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:#222;aspect-ratio:1.38}
+.rn-frame,.rn-screen:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rn-frame{opacity:0;transition:opacity .45s}
+.rn-frame.is-current{opacity:1}
+.rn-screen video:first-child{object-position:50% 67%}
+.rn-screen video:nth-child(2){object-position:50% 25%}
+.rn-bookmark,.rn-send{
+  display:grid;place-items:center;position:absolute;z-index:2;top:50%;left:50%;
+  transform:translate(-50%,-50%);width:clamp(60px,6vw,84px);aspect-ratio:1;
+  background:white;border-radius:50%;color:var(--red);opacity:0;
+  box-shadow:0 6px 24px #0003;pointer-events:none;
+}
+.rn-screen:has(.rn-frame:nth-child(3).is-current) .rn-bookmark{
+  opacity:1;animation:save-pop .72s ease-out both;
+}
+.rn-screen:has(.rn-frame:nth-child(3).is-current) path{animation:save-fill .65s both}
+@keyframes save-pop{
+  0%{opacity:0;transform:translate(-50%,-20%) scale(.55)}
+  60%{transform:translate(-50%,-56%) scale(1.13)}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+.rn-screen:has(.rn-frame:nth-child(4).is-current) .rn-send{
+  opacity:1;animation:save-pop .55s ease-out both;
+}
+.rn-screen:has(.rn-frame:nth-child(4).is-current) .rn-send svg{
+  animation:dm-send 1.15s .45s ease-in-out both;
+}
+@keyframes dm-send{
+  0%,100%{transform:none;opacity:1}
+  22%{transform:translate(-4px,4px)}
+  57%{transform:translate(28px,-28px);opacity:0}
+  58%{transform:translate(-18px,18px);opacity:0}
+}
+@keyframes save-fill{0%,40%{fill:transparent}100%{fill:currentColor}}
+.rn-screen:after{content:"";background:linear-gradient(transparent 38%,#090708df);pointer-events:none}
+.rn-query,.rn-scene{position:absolute;z-index:1;left:6%;right:6%}
+.rn-query{top:7%;display:flex;gap:12px;align-items:center;padding:12px 18px;background:white;border-radius:40px;font-weight:700}
+.rn-query i{width:15px;height:15px;border:2px solid var(--ink);border-radius:50%;position:relative;margin-right:3px}
+.rn-query i:after{content:"";position:absolute;width:7px;height:2px;background:var(--ink);transform:rotate(45deg);right:-6px;bottom:-3px}
+.rn-query span:last-child{margin-left:auto;font-size:14px;color:#656570}
+.rn-scene{bottom:7%;color:#fff;font-size:14px}
+.rn-scene strong{display:block;margin-top:6px;font-size:clamp(20px,1.85vw,29px);line-height:1.28}
+.rn-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.rn-controls button{border-top:3px solid var(--line);color:#676770;font-weight:700;padding:12px 0;transition:.25s}
+.rn-controls button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.rn-question{width:90%;margin:clamp(52px,6vw,88px) auto 0;text-align:center;font-weight:750;font-size:clamp(22px,2.4vw,36px);line-height:1.4;color:var(--ink)}
+.rn-question br{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .rn-analogy.seen div:first-child{animation:rn-join .75s backwards}
+  .rn-analogy.seen div:nth-child(3){animation:rn-join .75s .12s backwards}
+  .rn-analogy.seen .rn-red{animation:rn-pop .55s .55s backwards}
+}
+@keyframes rn-join{from{opacity:0;transform:translateX(-18px)}}
+@keyframes rn-pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.12)}}
+/* 결과물 미리보기 */
+.rn-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:32px}
+.rn-package-title{color:#ff5367}
+.rn-includes{margin-top:12px;font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.04em;line-height:1.4}
+.rn-head .rn-includes{color:white}
+.rn-compare{display:grid;justify-items:center;gap:10px;flex:none}
+.rn-switch{display:flex;padding:4px;background:#353539;border-radius:32px}
+.rn-switch button{font-size:15px;font-weight:700;color:#d6d6db;padding:9px 24px;border-radius:26px;transition:.3s}
+.rn-switch button[aria-pressed=true]{background:white;color:var(--ink)}
+.rn-example{font-size:14px;line-height:1.4}
+.rn-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.rn-product{
+  --inset:clamp(12px,1.18vw,18px);
+  text-align:left;display:flex;flex-direction:column;min-width:0;
+  padding:calc(var(--inset) * 1.45) var(--inset) var(--inset);
+  background:#fff;color:var(--ink);border-radius:22px;
+  transition:background .3s,transform .35s;letter-spacing:-.035em;
+}
+.rn-product:focus-visible{outline:3px solid #ff5367;outline-offset:4px}
+.rn-product>strong{
+  display:flex;align-items:center;gap:.34em;letter-spacing:-.05em;
+  font-size:clamp(18px,1.76vw,26px);font-weight:800;line-height:1.32;
+}
+.rn-product>strong:before{
+  content:"";flex:none;width:.93em;height:.93em;border-radius:50%;
+  background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-8' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
+}
+.rn-product>span:last-child{font-size:clamp(14px,1.18vw,17px);line-height:1.45;color:#585860;margin:6px 0 18px;text-wrap:balance}
+.rn-cover{order:1;margin-top:auto;display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate;background:#ececf0;border-radius:12px;width:100%;aspect-ratio:1/1;container-type:inline-size}
+.rn-cover:after{content:"↗";position:absolute;top:10px;right:10px;color:var(--ink);background:white;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-weight:700;font-size:18px;box-shadow:0 2px 10px #12122212;transition:color .25s,background .25s}
+.rn-film video,.rn-cover>.rn-before-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rn-film video{object-position:50% 60%}
+.rn-runtime{position:absolute;left:10px;top:10px;border-radius:20px;padding:6px 13px;font-size:12px;background:#151515c9;color:white}
+.rn-account{background:#f9dfdb}
+.rn-phone{width:76%;position:absolute;top:12%;background:white;color:var(--ink);border:1.7cqw solid #222;border-radius:10cqw;padding:8cqw 3cqw 16cqw;display:grid;justify-items:center;box-shadow:0 4cqw 8cqw #43101026}
+.rn-phone>img{width:23cqw;aspect-ratio:1;object-fit:cover;border-radius:50%;margin-bottom:3cqw}
+.rn-phone b{font-size:5.8cqw}
+.rn-phone small{margin-top:2cqw;font-size:3.7cqw;color:#555;letter-spacing:0}
+.rn-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;margin-top:6cqw}
+.rn-gallery img{width:100%;height:37cqw;object-fit:cover;border-radius:2cqw}
+.rn-paper{background:white;color:var(--ink);width:76%;position:absolute;top:13%;transform:rotate(-6deg);padding:7cqw;box-shadow:0 5cqw 9cqw #20203030,1.5cqw 1.5cqw #bcbcc5;min-height:100%}
+.rn-paper b{display:block;font-size:6.3cqw;line-height:1.25;margin-block:7cqw;letter-spacing:-.06em}
+.rn-paper img{width:100%;height:48cqw;object-fit:cover}
+.rn-cover .rn-paper small{display:block;font-size:3.8cqw;color:inherit;border-bottom:1px solid;padding-bottom:4cqw;font-weight:700}
+.rn-guide{background:#ffe5e9}
+.rn-guide .rn-paper{background:#e91337;color:white;transform:rotate(6deg);box-shadow:0 5cqw 9cqw #62101b36,1.5cqw 1.5cqw #ffa4ae}
+.rn-guide b{font-size:8cqw}
+.rn-guide i{font:normal 42cqw/1 Arial}
+.rn-products[data-state=before] .rn-cover{background:#313135}
+.rn-products[data-state=before] .rn-cover>*:not(.rn-before-photo){display:none}
+.rn-products[data-state=before] .rn-cover:after{display:none}
+.rn-products .rn-product:disabled{cursor:default;background:#262629;color:white}
+.rn-product:disabled>strong:before{display:none}
+.rn-product:disabled>span:last-child{color:#c8c8cf}
+.rn-empty{position:absolute;inset:0;display:grid;place-items:center;color:#ceced5;font-size:clamp(16px,1.5vw,22px);font-weight:700}
+.rn-products[data-state=before] .rn-cover>.rn-empty{display:grid}
+#package .rn-notice{margin-top:24px;font-size:16px;text-align:center}
+@media(hover:hover){
+  .rn-product:enabled:hover{transform:translateY(-6px)}
+  .rn-product:enabled:hover .rn-cover:after{background:var(--red);color:#fff}
+}
+@media(prefers-reduced-motion:no-preference){
+  .rn-products.seen[data-state=after] .rn-product>strong:before{animation:rn-pop .36s .4s backwards}
+  .rn-products.seen .rn-product{animation:rn-spread .68s cubic-bezier(.2,.76,.23,1) backwards}
+  .rn-product:nth-child(1){--offset:30%}
+  .rn-product:nth-child(2){--offset:12%;animation-delay:.08s!important}
+  .rn-product:nth-child(3){--offset:-12%;animation-delay:.16s!important}
+  .rn-product:nth-child(4){--offset:-30%;animation-delay:.24s!important}
+}
+@keyframes rn-spread{from{opacity:0;transform:translate(var(--offset),24px) scale(.93)}}
+#rn-preview{border:0;border-radius:22px;width:min(92vw,540px);padding:0;max-height:89svh;color:var(--ink);overscroll-behavior:contain}
+#rn-preview::backdrop{background:#09090bbe}
+body:has(#rn-preview[open]){overflow:hidden}
+.rn-preview-top,.rn-pager{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:white}
+.rn-preview-top{position:sticky;top:0;z-index:1;border-bottom:1px solid var(--line)}
+.rn-preview-top h3{font-size:21px}
+.rn-preview-top button{font:30px/1 Arial;padding:6px}
+.rn-preview-body article{padding:24px}
+.rn-preview-body article>img,.rn-preview-body video{display:block;width:100%;border-radius:14px;margin-bottom:18px;object-fit:cover;height:clamp(120px,24svh,225px)}
+.rn-preview-body video{height:54svh;object-fit:contain;background:black}
+.rn-preview-body small{color:var(--red);font-weight:700}
+.rn-preview-body h4{font-size:24px;margin:8px 0;line-height:1.3}
+.rn-preview-body p,.rn-preview-body li,.rn-preview-body blockquote{font-size:17px;line-height:1.65;margin-top:12px}
+.rn-preview-body ol{padding-left:22px}
+.rn-preview-body blockquote{background:#f6f6f8;margin:16px 0 0;padding:18px;border-radius:12px}
+.rn-pager{border-top:1px solid var(--line)}
+.rn-pager[hidden]{display:none}
+.rn-pager button{padding:8px 0;color:var(--red);font-weight:700}
+.rn-pager button:disabled{color:#a6a6ab;cursor:default}
+@media(max-width:980px){
+  .rn-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .rn-product{--inset:clamp(10px,2.8vw,18px);border-radius:18px}
+  .rn-product>strong{font-size:clamp(15px,4.35vw,24px)}
+  .rn-product>span:last-child{font-size:clamp(12px,3.25vw,16px);margin:4px 0 12px}
+  .rn-cover{aspect-ratio:1.14}
+  .rn-head{align-items:center}
+  #package .rn-product{padding-top:var(--inset)}
+  .rn-intro{gap:5%}
+  .rn-screen{aspect-ratio:1/1.12}
+}
+@media(max-width:780px){
+  .rn-head{display:block;margin-bottom:16px}
+  section#package{padding:clamp(44px,7vw,68px) 0}
+  .rn-compare{display:flex;align-items:center;justify-content:space-between;margin-top:24px;gap:4px}
+  .rn-example{font-size:clamp(12px,3.2vw,14px)}
+  .rn-switch{padding:3px}
+  .rn-switch button{font-size:clamp(12px,3.4vw,14px);padding:8px clamp(10px,3vw,20px)}
+  #package .rn-package-title{font-size:clamp(26px,8vw,42px)}
+  .rn-includes{font-size:clamp(16px,4.6vw,23px);margin-top:8px}
+  .rn-products{gap:12px}
+  .rn-cover{border-radius:10px}
+  .rn-cover:after{top:6px;right:6px;width:23px;height:23px;font-size:14px}
+  .rn-runtime{font-size:10px;top:6px;left:6px;padding:3px 8px}
+  .rn-empty{font-size:clamp(12px,3.5vw,18px)}
+  #package .rn-notice{margin-top:18px;font-size:clamp(12px,3.5vw,14px)}
+  .rn-intro{display:block}
+  .rn-analogy{margin-top:26px}
+  .rn-logo{width:48px;height:48px;font-size:13px}
+  .rn-naver{font-size:26px}
+  .rn-analogy i{font-size:16px}
+  .rn-analogy strong{font-size:clamp(10px,2.8vw,13px)}
+  .rn-screen{margin-top:34px;aspect-ratio:1.22}
+  .rn-query{font-size:14px;padding:9px 13px}
+  .rn-query span:last-child,.rn-scene{font-size:12px}
+  .rn-controls button{font-size:14px}
+  .rn-question br{display:block}
+  .rn-preview-body article{padding:18px}
+}
+#pricing .comparison-intro{text-align:center;margin:clamp(36px,6vw,80px) auto 24px}
+.comparison-intro h2 em{font-size:calc(1em + 8px)}
+.comparison-intro .cost-detail{margin-top:10px;font-size:clamp(17px,2.4vw,32px);font-weight:700}
+.comparison-intro .cost-amount{font-size:1.24em;white-space:nowrap;font-weight:800;line-height:1.05;letter-spacing:-.065em}
+.case-sales{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em;margin:6px 0;font-size:clamp(23px,3vw,46px);font-weight:800;line-height:1.25;letter-spacing:-.055em}
+.case-sales em{white-space:nowrap}
+.case-sales em:first-child,.case-sales span{color:var(--ink);font-size:.75em}
+.case-growth{font-size:clamp(14px,1.25vw,18px);font-weight:650}
+#season .season-intro{
+  text-align:center;max-width:1050px;margin:0 auto clamp(64px,7vw,108px);
+
+}
+.season-intro p{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  font-size:clamp(15px,1.5vw,21px);font-weight:700;color:#bb1934;
+}
+.season-intro p::before,.season-intro p::after{
+  content:"";width:clamp(20px,3vw,44px);height:1px;background:#ed9aaa;
+}
+.season-intro h2{font-size:clamp(24px,6.6vw,56px);line-height:1.24;margin:22px 0 24px}
+.season-intro .arrival{display:block;margin-top:.12em;white-space:nowrap}
+.season-intro h2 em{
+  display:inline-block;font-size:1.42em;letter-spacing:-.065em;
+  background:linear-gradient(transparent 80%,#ffdae0 80%) no-repeat left bottom;
+  background-size:0% 100%;transition:background-size .65s .45s;
+}
+.season-intro.seen h2 em{background-size:100% 100%}
+.season-intro small{display:block;max-width:580px;margin:auto;color:#70696d;font-size:clamp(12px,1vw,14px);line-height:1.65;text-wrap:balance}
+@media(max-width:480px){
+  .season-intro h2{margin:16px 0 20px}
+  .season-intro small{max-width:29em}
+}
+/* 금액과 기간은 한 덩어리로 읽히도록 유지 */
+#process h2 em,#contact h2 em,#pricing .offer h2 em{white-space:nowrap}
+#contact h2 .contact-end{display:block}
+.channel-script h3,#case h2,#comments-title,#contact p,.day p,.rn-notice{text-wrap:balance}
+@media(max-width:780px){
+  #search h2,#first-visitor h2,#process h2,#contact h2{font-size:clamp(26px,8.3vw,35px)}
+  #process h2 em{display:block;margin-top:.12em}
+  #comments-title,#case h2,#work h2{font-size:clamp(27px,8.6vw,35px)}
+  .channel-script h3{font-size:clamp(18px,4.9vw,23px)}
+  #contact h2 .contact-start{display:block}
+  #contact h2 .contact-end{display:inline}
+  #pricing .offer h2{font-size:clamp(25px,8vw,35px)}
+  #pricing .offer h2 span{display:block}
+  .season-prompt h2{font-size:clamp(20px,6.45vw,36px)}
+}
+@media(max-width:350px){
+  .rn-products{gap:10px}
+  .rn-switch button{padding-inline:8px}
+}
 </style></head>
 <body id="top">
-<header><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#ed173b"/><path d="M26 10H15a4 4 0 0 0 0 8h6a4 4 0 0 1 0 8H10" stroke="white" stroke-width="4.6" stroke-linecap="round"/></svg>Seoul_Info</a><nav><a href="#why">샤오홍슈 소개</a><a href="#work">제작 사례</a><a href="#package">패키지·비용</a><a href="#process">진행 과정</a><a href="#faq">FAQ</a></nav><a class="btn" href="#contact">무료 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div><div id="progress"></div></header>
+<header><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#ed173b"/><path d="M26 10H15a4 4 0 0 0 0 8h6a4 4 0 0 1 0 8H10" stroke="white" stroke-width="4.6" stroke-linecap="round"/></svg>Seoul_Info</a><nav><a href="#about-rednote">샤오홍슈 소개</a><a href="#work">제작 사례</a><a href="#package">패키지·비용</a><a href="#process">진행 과정</a><a href="#faq">FAQ</a></nav><a class="btn" href="#contact">무료 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div><div id="progress"></div></header>
 <main>
-<section class="hero"><div class="wrap intro"><div><h1><span class="hero-count-row"><span class="hero-count-caption"><span class="hero-tourists">중국인 관광객</span></span><em data-num="548">548</em><span class="hero-unit">만 명</span></span><span>사장님 매장엔</span><span>몇 명 왔나요?</span></h1><div class="label hero-source">출처 한국관광공사 · 2025년 방한 중국인</div><div class="actions"><a href="#contact" class="btn">무료 상담 신청 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="#why" class="textlink">샤오홍슈 소개 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
-<div class="deck" aria-label="서울 매장 영상 모음"><div class="stack"><div class="film" data-title="홍대 거리" data-pos="0"><video muted playsinline loop preload="none" poster="assets/hero-hongdae.jpg" src="assets/hero-hongdae.mp4"></video></div><div class="film" data-title="연희 에스프레소바" data-pos="1"><video muted playsinline loop preload="none" poster="assets/ep04.jpg" src="assets/ep04.mp4"></video></div><div class="film" data-title="명현만 간장게장" data-pos="2"><video muted playsinline loop preload="none" poster="assets/ep05.jpg" src="assets/ep05.mp4"></video></div><div class="film" data-title="진향 짜장면" data-pos="3"><video muted playsinline loop preload="none" poster="assets/ep06.jpg" src="assets/ep06.mp4"></video></div></div><div class="controls"><button aria-label="이전 영상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><output>01 <span>/ 04</span></output><button aria-label="다음 영상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button id="pause" aria-label="영상 일시 정지">Ⅱ</button></div></div></div></section>
+<section class="hero"><div class="wrap intro"><div><h1><span class="hero-count-row"><span class="hero-count-caption"><span class="hero-tourists">중국인 관광객</span></span><em data-num="548">548</em><span class="hero-unit">만 명</span></span><span>사장님 매장엔</span><span>몇 명 왔나요?</span></h1><div class="label hero-source">출처 한국관광공사 · 2025년 방한 중국인</div><div class="actions"><a href="#contact" class="btn">무료 상담 신청 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="#about-rednote" class="textlink">샤오홍슈 소개 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+<div class="deck" aria-label="서울 매장 영상 모음"><div class="stack"><div class="film" data-title="홍대 거리" data-pos="0"><video muted playsinline loop preload="none" poster="assets/hero-hongdae.jpg" src="assets/hero-hongdae.mp4"></video></div><div class="film" data-title="연희 에스프레소바" data-pos="1"><video muted playsinline loop preload="none" poster="assets/ep04.jpg" src="assets/ep04.mp4"></video></div><div class="film" data-title="간장게장 무한리필" data-pos="2"><video muted playsinline loop preload="none" poster="assets/ep05.jpg" src="assets/ep05.mp4"></video></div><div class="film" data-title="진향 짜장면" data-pos="3"><video muted playsinline loop preload="none" poster="assets/ep06.jpg" src="assets/ep06.mp4"></video></div></div><div class="controls"><button aria-label="이전 영상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><output>01 <span>/ 04</span></output><button aria-label="다음 영상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button id="pause" aria-label="영상 일시 정지">Ⅱ</button></div></div></div></section>
+<section id="about-rednote" aria-labelledby="about-title">
+  <div class="wrap rn-intro">
+    <div>
+      <div class="label">샤오홍슈란?</div>
+      <h2 id="about-title">한국은 인스타<br>중국은 <em>샤오홍슈</em>를<br>보고 찾아갑니다</h2>
+      <p class="rn-summary">사진과 짧은 영상으로 여행 정보를 나누는 중국 SNS입니다.<br>가고 싶은 곳을 검색하고, 후기를 본 뒤 매장을 저장해요.</p>
+      <div class="rn-analogy reveal">
+        <div><b class="rn-logo rn-insta" aria-hidden="true"></b>인스타그램처럼<strong>사진과 영상으로 발견</strong></div>
+        <i aria-hidden="true">+</i>
+        <div><b class="rn-logo rn-naver" aria-hidden="true">N</b>네이버처럼<strong>검색하고 후기 확인</strong></div>
+        <i aria-hidden="true">→</i>
+        <div><b class="rn-logo rn-red" lang="zh-Hans">小红书</b>샤오홍슈<strong>가고 싶은 곳 저장</strong></div>
+      </div>
+    </div>
+    <div class="rn-demo reveal" aria-label="중국 관광객의 서울 맛집 탐색 예시">
+      <div class="rn-screen">
+        <video class="rn-frame is-current" src="assets/ep05.mp4" poster="assets/search-crab-table.jpg" muted playsinline preload="metadata" aria-label="간장게장 한 상"></video>
+        <video class="rn-frame" src="assets/ep05.mp4" poster="assets/ep05.jpg" muted playsinline loop preload="none" aria-label="간장게장 무한리필 영상"></video>
+        <img class="rn-frame" src="assets/search-crab-closeup.jpg" alt="저장할 간장게장 게시물 예시">
+        <img class="rn-frame" src="assets/search-crab-spicy.jpg" alt="매장에서 맛보는 양념게장">
+        <span class="rn-bookmark" aria-hidden="true">
+          <svg viewBox="0 0 32 40" width="30" height="38"><path d="M4 36V6Q4 3 7 3H25Q28 3 28 6V36L16 28Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="currentColor"/></svg>
+        </span>
+        <span class="rn-send" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="36" height="36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+            <path d="M3 13 29 3 19 29 14 18 3 13Z M14 18 29 3"/>
+          </svg>
+        </span>
+        <div class="rn-query"><i aria-hidden="true"></i><span lang="zh-Hans">首尔酱油蟹</span><span>서울 간장게장</span></div>
+        <div class="rn-scene">
+          <span>간장게장 무한리필 · 방문 과정 예시</span>
+          <strong id="rn-caption">“서울에서 간장게장 어디서 먹지?”</strong>
+        </div>
+      </div>
+      <div class="rn-controls" role="group" aria-label="방문 과정 선택">
+        <button aria-pressed="true">검색</button>
+        <button aria-pressed="false">영상 시청</button>
+        <button aria-pressed="false">저장</button>
+        <button aria-pressed="false">매장 방문</button>
+      </div>
+    </div>
+  </div>
+  <p class="rn-question reveal">한국 여행을 준비하는 손님에게<br> <em>우리 가게도 검색되고 있나요?</em></p>
+</section>
 <section class="dark" id="why"><div class="wrap split">
 
   <div class="reveal">
@@ -586,7 +726,7 @@ html:has(.package-scroll){overflow-anchor:none}
       <div class="demo-query"><span>검색어</span><b id="demo-term" lang="zh-CN">韩国当地美食</b></div>
       <div class="demo-result" id="demo-result"><div class="demo-track">
         <article class="demo-place">
-          <div class="demo-place-title"><h4>명현만 간장게장</h4><span lang="zh-CN">酱蟹</span></div>
+          <div class="demo-place-title"><h4>간장게장 무한리필</h4><span lang="zh-CN">酱蟹</span></div>
           <p lang="zh-CN">酱油蟹、辣味蟹和蟹肉拌饭。</p>
           <div class="demo-photos">
             <img src="assets/search-crab-table.jpg" alt="간장게장 한 상" loading="lazy" width="260" height="260">
@@ -634,18 +774,21 @@ html:has(.package-scroll){overflow-anchor:none}
     </li>
     <li class="case-row split reveal">
       <div><div class="label">03 · 서울 강남구청역</div><h3>샤오홍슈 체험단을 운영한 한우 식당</h3><p>샤오홍슈 체험단 마케팅 운영 기간에 매출이 상승했습니다.</p></div>
-      <div><p>2026년 4월 대비 7월 월매출</p><div class="number"><em>+67.6%</em></div><p>7,769만 원 → 1억 3,022만 원</p><small>운영사의 POS 집계 기준으로, 두 채널을 함께 운영한 기간의 매장 전체 매출입니다.</small><small class="case-attribution">출처 퍼플페퍼 공개 사례</small></div>
+      <div><p>2026년 4월 대비 7월 월매출</p><p class="case-sales"><em>7,769만 원</em> <span>→</span> <em>1억 3,022만 원</em></p><p class="case-growth">+67.6%</p><small>운영사의 POS 집계 기준으로, 두 채널을 함께 운영한 기간의 매장 전체 매출입니다.</small><small class="case-attribution">출처 퍼플페퍼 공개 사례</small></div>
     </li>
   </ol>
 </div></section>
 <section id="season" aria-labelledby="season-title">
   <div class="wrap">
+    <div class="season-intro reveal">
+      <p>설날은 중국에서 가장 큰 연휴</p>
+      <h2>내년 2월 중국 여행객 <span class="arrival"><em>약 60만 명</em>이 옵니다</span></h2>
+      <small>2027년 2월 방한 전망 · 한국관광공사 2026년 2월 실적 51만&nbsp;명에<br>2025년 증가율 19.1%를 적용한 자체 추정치입니다.</small>
+    </div>
     <div class="season-forecast reveal">
       <div class="label">2027년 2월 5일~13일 · 9일간의 중국 설 연휴</div>
       <h2 id="season-title">춘절 연휴 시작까지</h2>
       <div class="season-total"><em id="season-days">2월 5일</em><span id="season-status">시작</span></div>
-      <p class="season-difference">2027년 2월 예상 방문 중국인<br>약 60만 명 놓치기 전에<br><strong>지금 우리 매장을 알려주세요.</strong></p>
-      <small>한국관광공사 2026년 2월 실적 51만 명에 2025년 증가율 19.1%를 적용한 자체 추정치입니다.</small>
     </div>
     <div class="season-prompt reveal">
       <h2>옆 가게는 이미 준비중<br><em>이번에도 미루면 중국 손님들 놓칩니다</em></h2>
@@ -671,155 +814,136 @@ html:has(.package-scroll){overflow-anchor:none}
         <p>손님이 궁금해할 질문을 썸네일과 첫 장면에 담고, 영상 속에서 직접 답을 보여줍니다.</p>
       </div>
     </div>
-<div class="grid"><a class="sample reveal" href="https://www.rednote.com/discovery/item/6b0d6808000000001901f56a?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABMNgRZ3jy0EzdDzKIlXuom8J6526TL7KG_v_nQOF_CUs=&amp;xsec_source=pc_share" target="_blank" rel="noopener"><figure><video muted playsinline loop preload="none" poster="assets/ep04.jpg" src="assets/ep04.mp4"></video><figcaption><div><small>EP.04</small>연희 에스프레소바</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></figcaption></figure></a><a class="sample reveal" href="https://www.rednote.com/discovery/item/6b1b487a0000000019024ce4?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABUb3LUg52pFwfokohiCakvhjbQANtSWlTFevFNNJ3Jqs=&amp;xsec_source=pc_share" target="_blank" rel="noopener"><figure><video muted playsinline loop preload="none" poster="assets/ep05.jpg" src="assets/ep05.mp4"></video><figcaption><div><small>EP.05</small>명현만 간장게장</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></figcaption></figure></a><a class="sample reveal" href="https://www.rednote.com/discovery/item/6b23f2870000000014013bdf?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABRnoBeN2wZLOOqe6ncHy-d4GAEjDBUo6UUC3qLOguP80=&amp;xsec_source=pc_share" target="_blank" rel="noopener"><figure><video muted playsinline loop preload="none" poster="assets/ep06.jpg" src="assets/ep06.mp4"></video><figcaption><div><small>EP.06</small>진향 짜장면</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></figcaption></figure></a></div>
+<div class="grid"><a class="sample reveal" href="https://www.rednote.com/discovery/item/6b0d6808000000001901f56a?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABMNgRZ3jy0EzdDzKIlXuom8J6526TL7KG_v_nQOF_CUs=&amp;xsec_source=pc_share" target="_blank" rel="noopener"><figure><video muted playsinline loop preload="none" poster="assets/ep04.jpg" src="assets/ep04.mp4"></video><figcaption><div><small>EP.04</small>연희 에스프레소바</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></figcaption></figure></a><a class="sample reveal" href="https://www.rednote.com/discovery/item/6b1b487a0000000019024ce4?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABUb3LUg52pFwfokohiCakvhjbQANtSWlTFevFNNJ3Jqs=&amp;xsec_source=pc_share" target="_blank" rel="noopener"><figure><video muted playsinline loop preload="none" poster="assets/ep05.jpg" src="assets/ep05.mp4"></video><figcaption><div><small>EP.05</small>간장게장 무한리필</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></figcaption></figure></a><a class="sample reveal" href="https://www.rednote.com/discovery/item/6b23f2870000000014013bdf?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABRnoBeN2wZLOOqe6ncHy-d4GAEjDBUo6UUC3qLOguP80=&amp;xsec_source=pc_share" target="_blank" rel="noopener"><figure><video muted playsinline loop preload="none" poster="assets/ep06.jpg" src="assets/ep06.mp4"></video><figcaption><div><small>EP.06</small>진향 짜장면</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></figcaption></figure></a></div>
     <div class="channel-stats" aria-label="영상별 공개 반응">
       <p><b>EP.04 연희 에스프레소바</b>좋아요 25 · 저장 21 · 댓글 2</p>
-      <p><b>EP.05 명현만 간장게장</b>좋아요 약 2,600 · 저장 약 1,400 · 댓글 106</p>
+      <p><b>EP.05 간장게장 무한리필</b>좋아요 약 2,600 · 저장 약 1,400 · 댓글 106</p>
       <p><b>EP.06 진향 짜장면</b>좋아요 158 · 저장 113 · 댓글 8</p>
     </div>
     <small>샤오홍슈 게시물에 표시된 누적 수치 기준입니다. 게시 시점과 집계 기간은 영상마다 다릅니다.</small>
   </div>
 </section>
 
-<section id="cost"><div class="wrap split">
-  <div class="reveal"><h2><em style="font-size:calc(1em + 8px)">하지만</em><br>막상 시작하려니</h2><p class="cost-detail"><em class="cost-amount">500만 원</em></p></div>
-  <div class="reveal">
-    <h3 class="market-cost-heading">타 대행사 비용 예시</h3>
-    <dl class="market-cost">
-    <div><dt>간단 숏폼 제작 1편</dt><dd><em>100</em><span class="cost-unit">만 원</span></dd></div>
-    <div><dt>마케팅 대행사<br>채널 운영 대행</dt><dd><em>300~500</em><span class="cost-unit">만 원</span></dd></div>
-  </dl></div>
-</div><div class="wrap"><small>외부 업체 비용 예시입니다. 실제 견적은 업체와 계약 범위에 따라 달라집니다.</small></div></section>
-<section class="soft" id="package"><div class="wrap">
-<div class="package-scroll"><div class="split package-flow">
-  <div class="pin package-aside"><div class="package-heading"><h2 style="color:var(--red)">샤오홍슈<br>스타트업 패키지</h2><p>시작에 필요한 4가지, <em>전부</em> 해드립니다.</p></div>
-  <div class="package-board">
-    <figure class="package-visual active pkg-films" aria-label="Seoul_Info가 제작한 중국어 자막 숏폼">
-      <video src="assets/ep05.mp4" poster="assets/ep05.jpg" muted playsinline loop preload="none" aria-label="명현만 간장게장 숏폼"></video>
-      <video src="assets/ep06.mp4" poster="assets/ep06.jpg" muted playsinline loop preload="none" aria-label="진향 짜장면 숏폼"></video>
-    </figure>
-    <figure class="package-visual pkg-profile" aria-hidden="true">
-      <span class="profile-avatar" role="img" aria-label="Seoul_Info 프로필 사진"></span>
-      <div class="profile-copy">
-        <strong class="profile-name" lang="zh-Hans">首尔本地人 Seoul_Info</strong>
-        <span class="profile-id">rednote ID 63853820435</span>
-        <span class="profile-intro" lang="zh-Hans">🇰🇷 韩国本地人带你玩首尔</span>
-        <span class="profile-topics" lang="zh-Hans">📍 好吃的店 · 好玩的地方 · 旅游攻略</span>
-        <span class="profile-invite" lang="zh-Hans">✨ 带你发现首尔的好吃好玩！</span>
-        <span class="profile-stats" lang="zh-Hans">39 关注 · 469 粉丝 · 4.5K 获赞与收藏</span>
+
+<section id="package" class="dark" aria-labelledby="handover-title">
+  <div class="wrap">
+    <div class="rn-head">
+      <div>
+        <div class="label">서울인포</div>
+        <h2 class="rn-package-title" id="handover-title">샤오홍슈 스타트업 패키지</h2>
+        <p class="rn-includes">아래 <em>4가지 서비스</em>가 모두 포함됩니다</p>
       </div>
-    </figure>
-    <figure class="package-visual pkg-story" aria-hidden="true">
-      <figcaption>진향 짜장면 · 기획 예시</figcaption>
-      <strong>실제 소비자가 매장에<br>방문하는 영상 기획</strong>
-      <div class="pkg-shots">
-        <div><img src="assets/ep06.jpg" alt="진향 짜장면 영상 썸네일">클릭률을 높이는<br>썸네일</div>
-        <div><img src="assets/search-noodles-pour.jpg" alt="짜장 소스를 붓는 영상 장면">시청률을 높이는<br>영상 구조</div>
-        <div><div class="pkg-cta-preview"><img src="assets/search-noodles-bowl.jpg" alt="진향 짜장면"><span>📍 매장 위치 보기</span></div>실제 방문을 유도하는<br>CTA</div>
+      <div class="rn-compare">
+        <p class="rn-example">가상 매장 ‘달보드레 게장’ 예시</p>
+        <div class="rn-switch" role="group" aria-label="패키지 적용 전후 비교">
+          <button aria-pressed="false">세팅 전</button>
+          <button aria-pressed="true">세팅 후</button>
+        </div>
       </div>
-    </figure>
-    <figure class="package-visual pkg-ai" aria-hidden="true">
-      <figcaption>AI로 중국어 게시글 만들기 · 예시</figcaption>
-      <div class="pkg-prompt"><img src="assets/search-cafe-detail.jpg" alt="카페 메뉴">연희동 카페 사진에 어울리는<br>샤오홍슈 영상을 기획해 줘.</div>
-      <div class="pkg-reply"><strong>일반 AI 기획 · 카페 분위기 소개</strong>“연희동에서 여유롭게 커피 한 잔 ☕”<br>카페 외관 → 커피 추출 → 창가 풍경</div>
-      <div class="pkg-prompt pkg-pdf"><span aria-hidden="true">PDF</span><div>Seoul Info 프롬프트<br>영상 제작 하네스 PDF 전달</div></div>
-      <div class="pkg-reply pkg-plan-reply">
-        <strong>Seoul_Info 기획 · 혼자 여행하는 손님을 위한 영상</strong>
-        <b>첫 질문</b> “연희동에서 혼자 가도 눈치 안 보이는 카페?”<br>
-        <b>장면</b> 혼자 주문하고 커피를 들고 창가에 앉는 모습<br>
-        <b>방문 유도</b> “혼자 갈 때 보게 저장하세요” + 지도와 입구 사진
-      </div>
-    </figure>
+    </div>
+    <div class="rn-products reveal" data-state="after">
+      <button class="rn-product" aria-haspopup="dialog">
+        <span class="rn-cover rn-film">
+          <video muted playsinline loop preload="none" src="assets/dalbodre-demo.mp4" poster="assets/search-crab-closeup.jpg" aria-label="중국어 자막 홍보 영상"></video>
+          <span class="rn-runtime">▶ &nbsp;MP4</span>
+        </span>
+        <strong>중국어 숏폼 1편</strong><span>매장 촬영·편집과 자막</span>
+      </button>
+      <button class="rn-product" aria-haspopup="dialog">
+        <span class="rn-cover rn-account">
+          <span class="rn-phone">
+            <img src="assets/search-crab-table.jpg" alt="">
+            <b>달보드레 게장</b>
+            <small lang="zh-Hans">首尔合井站 · 酱油蟹无限畅吃</small>
+            <span class="rn-gallery"><img src="assets/search-crab-spicy.jpg" alt=""><img src="assets/search-crab-closeup.jpg" alt=""><img src="assets/search-crab-table.jpg" alt=""></span>
+          </span>
+        </span>
+        <strong>매장 공식 채널</strong><span>중국어 소개와 위치 등록</span>
+      </button>
+      <button class="rn-product" aria-haspopup="dialog">
+        <span class="rn-cover rn-plan">
+          <span class="rn-paper"><small>Seoul_Info　 /　 콘텐츠 기획서</small><b>간장게장, 혼자 가도<br>무한리필이 될까?</b><img src="assets/search-crab-closeup.jpg" alt="간장게장 촬영 예시"></span>
+        </span>
+        <strong>매장 맞춤 기획서</strong><span>다음 영상 주제와 촬영 순서</span>
+      </button>
+      <button class="rn-product" aria-haspopup="dialog">
+        <span class="rn-cover rn-guide">
+          <span class="rn-paper"><small>Seoul_Info　 /　 AI 활용 가이드</small><b>사진 한 장으로<br>중국어 글 쓰기</b><i>✦</i></span>
+        </span>
+        <strong>AI 운영 교육</strong><span>중국어 게시글 작성 가이드</span>
+      </button>
+    </div>
+    <p class="rn-notice" aria-live="polite">카드를 누르면 각 서비스의 예시를 볼 수 있어요.</p>
   </div>
-<div class="package-descriptions">
-<p id="service-01" hidden>미팅 후 기획·대본을 준비해 매장에서 촬영합니다.<br>중국어 자막 숏폼 1편을 전달하고 Seoul_Info에도 올립니다.</p>
-<p id="service-02" hidden>계정을 개설하고 중국 손님이 검색으로 찾을 수 있도록 프로필과 매장 소개글을 작성합니다.</p>
-<p id="service-03" hidden>Seoul_Info의 기획 경험으로 매장만의 매력을 분석합니다.<br>어떤 손님에게 어떤 이야기를 전할지 기획서에 담습니다.</p>
-<p id="service-04" hidden>AI로 아이디어를 찾고 대본과 게시글을 쓰는 법을 알려드립니다.<br>꾸준히 만들 수 있도록 매장에 맞는 제작 시스템을 설계합니다.</p>
+</section>
+<dialog id="rn-preview" aria-labelledby="rn-preview-title">
+  <div class="rn-preview-top">
+    <h3 id="rn-preview-title"></h3>
+    <button type="button" aria-label="미리보기 닫기">×</button>
+  </div>
+  <div class="rn-preview-body">
+    <div class="rn-preview-set">
+      <article>
+        <video controls playsinline poster="assets/search-crab-closeup.jpg" preload="none" src="assets/dalbodre-demo.mp4" aria-label="달보드레 게장 숏폼 예시"></video>
+        <p>달보드레 게장 · 가상 매장 숏폼 예시</p>
+        <p>매장에서 촬영한 영상에 중국어 자막을 넣어 MP4 파일로 드리고, Seoul_Info 샤오홍슈 채널에도 올립니다.</p>
+      </article>
+    </div>
+    <div class="rn-preview-set">
+      <article>
+        <img src="assets/search-crab-table.jpg" alt="달보드레 게장 대표 메뉴">
+        <small>매장 계정 개설 · 중국어 프로필 예시</small>
+        <h4>달보드레 게장</h4>
+        <p lang="zh-Hans">首尔合井站 10 号出口附近<br>酱油蟹、辣酱蟹都能无限续！</p>
+        <p>서울 합정역 10번 출구 근처에서 간장게장과 양념게장을 무한리필로 즐길 수 있어요.</p>
+      </article>
+    </div>
+    <div class="rn-preview-set">
+      <article>
+        <img src="assets/search-crab-closeup.jpg" alt="간장게장 클로즈업">
+        <small>기획서 예시 · 주제 선정</small>
+        <h4>혼자 가도 무한리필이 될까?</h4>
+        <p>혼자 서울을 여행하는 손님을 위해 1인 주문이 가능한지, 매장에 들어가면 어떻게 주문하는지 한 편에 담습니다.</p>
+      </article>
+      <article>
+        <small>기획서 예시 · 촬영 순서</small>
+        <h4>손님이 자리에서 보는 순서대로</h4>
+        <ol><li>입구에서 “혼자 와도 되나요?”라고 묻습니다.</li><li>직원의 안내를 받고 주문 화면에서 1인분을 선택하는 손을 찍습니다.</li><li>한 사람 앞에 차려진 한 상과 리필하는 모습을 보여줍니다.</li></ol>
+      </article>
+      <article>
+        <small>기획서 예시 · 방문 안내</small>
+        <h4>여행 당일 다시 찾기 쉽게</h4>
+        <p>마지막 장면에 합정역 10번 출구와 가게 입구를 보여주고, 중국어로 저장을 안내합니다.</p>
+        <blockquote lang="zh-Hans">先收藏，下次一个人来首尔也能吃酱油蟹！</blockquote>
+        <p>저장해 두세요. 다음에 서울에 혼자 와도 간장게장을 먹을 수 있어요!</p>
+      </article>
+    </div>
+    <div class="rn-preview-set">
+      <article>
+        <small>AI 운영 가이드 예시 · 프롬프트</small>
+        <h4>사진에 매장 정보를 더하세요</h4>
+        <blockquote>서울을 여행하는 중국인에게 간장게장 사진을 소개해 줘. 합정역 10번 출구 근처이고 간장게장과 양념게장이 무한리필이야. 자연스러운 중국어 간체로 제목과 본문 두 줄을 써 줘. 알려 준 사실만 사용해 줘.</blockquote>
+      </article>
+      <article>
+        <small>AI 운영 가이드 예시 · 게시글</small>
+        <h4 lang="zh-Hans">在首尔，酱油蟹和辣酱蟹都能吃到饱！</h4>
+        <p lang="zh-Hans">就在合井站 10 号出口附近。<br>喜欢酱油蟹还是辣酱蟹？两种都可以无限续！</p>
+        <p>합정역 10번 출구 근처예요. 간장게장과 양념게장 중 어느 쪽을 좋아하세요? 둘 다 마음껏 더 드실 수 있어요!</p>
+      </article>
+      <article>
+        <small>AI 운영 가이드 예시 · 게시 전 확인</small>
+        <h4>사장님이 마지막으로 확인할 것</h4>
+        <ol><li>중국어 문장을 한국어로 다시 번역해 봅니다.</li><li>역 출구 번호와 주문 조건을 매장 안내와 대조합니다.</li><li>대표 메뉴가 잘 보이는 사진을 고르고 매장 위치를 추가해 게시합니다.</li></ol>
+      </article>
+    </div>
+  </div>
+  <div class="rn-pager"><button type="button">← 이전</button><span aria-live="polite"></span><button type="button">다음 →</button></div>
+</dialog>
+<section class="soft" id="pricing"><div class="wrap"><div class="comparison-intro reveal">
+  <h2>여기도 비싸지 않을까?</h2>
+  <p class="cost-detail">중국 마케팅 대행 <em class="cost-amount">500만 원</em>씩 하던데</p>
 </div>
-  </div>
-  <div class="package-services">
-    <div class="service active">
-      <button type="button" class="pkg-toggle" aria-expanded="false" aria-controls="service-01">
-        <span class="pkg-title"><b>01</b><strong>영상 촬영·편집</strong></span>
-        <span class="pkg-steps">
-            <span class="pkg-step">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H4V4h2M8 2v4m6-4v4M8 10h6m-6 4h4m2 4 6-6 2 2-6 6-3 1z"/></svg>
-              기획·대본
-            </span>
-            <span class="pkg-step">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10q2 0 2 2v8q0 2-2 2H4q-2 0-2-2V8q0-2 2-2zm12 4 6-3v10l-6-3zM6 10h1"/></svg>
-              매장 촬영
-            </span>
-            <span class="pkg-step">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2V4q0-2 2-2zm2 5 5 3-5 3zm-1 10h6"/></svg>
-              중국어 숏폼 1편
-            </span>
-        </span>
-      </button>
-
-    </div>
-    <div class="service">
-      <button type="button" class="pkg-toggle" aria-expanded="false" aria-controls="service-02">
-        <span class="pkg-title"><b>02</b><strong>채널 세팅</strong></span>
-        <span class="pkg-steps">
-            <span class="pkg-step">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0zM3 21v-2a7 6 0 0 1 11-5m5 1v6m-3-3h6"/></svg>
-              계정 개설
-            </span>
-            <span class="pkg-step">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-5 4v-4H3zM12 6v9m-4-7h8v4H8z"/></svg>
-              중국어 소개
-            </span>
-            <span class="pkg-step">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
-              위치·메뉴 등록
-            </span>
-        </span>
-      </button>
-
-    </div>
-    <div class="service">
-      <button type="button" class="pkg-toggle" aria-expanded="false" aria-controls="service-03">
-        <span class="pkg-title"><b>03</b><strong>매장 맞춤 콘텐츠 기획서</strong></span>
-        <span class="pkg-steps">
-            <span class="pkg-step">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6M7 12v-2m3 2V7m3 5V9"/></svg>
-              매장 분석
-            </span>
-            <span class="pkg-step">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8zm1 4h4m-2-4v-6m-2-2 2 2 2-2"/></svg>
-              영상 주제 선정
-            </span>
-            <span class="pkg-step">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zm9 0v6h5M8 12h8m-8 4h6"/></svg>
-              기획서 제공
-            </span>
-        </span>
-      </button>
-
-    </div>
-    <div class="service">
-      <button type="button" class="pkg-toggle" aria-expanded="false" aria-controls="service-04">
-        <span class="pkg-title"><b>04</b><strong>지속 운영 교육</strong></span>
-        <span class="pkg-steps">
-            <span class="pkg-step">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3c1 7 2 8 8 9-6 1-7 2-8 9-1-7-2-8-8-9 6-1 7-2 8-9zm9-1v6m-3-3h6m-3 11v5m-2.5-2.5h5"/></svg>
-              AI 활용법
-            </span>
-            <span class="pkg-step">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H4v16h16v-8M9 15l1-4 9-9 3 3-9 9zM16 5l3 3"/></svg>
-              대본·게시글 작성
-            </span>
-            <span class="pkg-step">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zm4 2v6q6 5 12 0v-6m4-2v8"/></svg>
-              직접 운영 교육
-            </span>
-        </span>
-      </button>
-
-    </div>
-</div></div></div></div></section><section class="soft" id="pricing"><div class="wrap"><div class="offer reveal"><div><h2>이 모든 걸 <em>33만 원</em>에 해드립니다</h2><small>VAT 포함</small></div><a class="btn" href="#contact">우리 매장 상담하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div><details class="comparison" open><summary>영상 제작 업체·마케팅 대행사와 한눈에 비교하기</summary><table>
+<details class="comparison" open><summary>영상 제작 업체·마케팅 대행사와 한눈에 비교하기</summary><table>
       <thead>
         <tr><th>항목</th><th>영상 제작 업체</th><th>일반 마케팅 대행</th><th class="col-us">스타트업 패키지</th></tr>
       </thead>
@@ -830,8 +954,9 @@ html:has(.package-scroll){overflow-anchor:none}
         <tr><td>자체 운영 교육</td><td class="x">X</td><td class="x">X</td><td class="col-us"><span class="included" role="img" aria-label="포함">✓</span></td></tr>
         <tr class="total"><td>비용</td><td>100만 원~</td><td>300~500만 원</td><td class="col-us">33만 원</td></tr>
       </tbody>
-    </table><small>비교 예시이며 업체와 계약 범위에 따라 비용과 제공 항목이 달라질 수 있습니다.</small></details></div></section>
-<section id="process"><div class="wrap"><div class="label">진행 과정</div><h2>미팅부터 계정 세팅 완료까지 <em>(단, 3일)</em></h2><div class="grid">
+    </table><small>비교 예시이며 업체와 계약 범위에 따라 비용과 제공 항목이 달라질 수 있습니다.</small></details>
+<div class="offer reveal"><div><h2><span>이 모든 걸</span> <em>33만 원</em>에 해드립니다</h2><small>VAT 포함</small></div><a class="btn" href="#contact">우리 매장 상담하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></section>
+<section id="process"><div class="wrap"><div class="label">진행 과정</div><h2>미팅부터 계정 세팅 완료까지 <em>단, 3일</em></h2><div class="grid">
 <div class="day reveal" style="transition-delay:0s"><b>DAY 01</b><h3>전화 미팅·촬영 기획</h3><p>사장님과 통화한 뒤 매장의 강점을 분석하고 촬영 기획서와 대본을 작성합니다.</p></div><div class="day reveal" style="transition-delay:0.12s"><b>DAY 02</b><h3>방문 촬영·컨설팅</h3><p>대본에 맞춰 매장에서 연출·촬영하고 샤오홍슈 계정 운영 방법을 안내합니다.</p></div><div class="day reveal" style="transition-delay:0.24s"><b>DAY 03</b><h3>편집·영상 전달</h3><p>중국어 자막을 입힌 영상을 전달하고 Seoul_Info 채널에 공유합니다.</p></div></div></div></section>
 <section id="audience">
   <div class="wrap">
@@ -908,11 +1033,11 @@ html:has(.package-scroll){overflow-anchor:none}
 </div></section>
 <section id="comments" aria-labelledby="comments-title">
   <div class="wrap">
-    <div class="label">Seoul_Info · EP.05 명현만 간장게장</div>
+    <div class="label">Seoul_Info 자체 제작 영상 · EP.05 간장게장 무한리필</div>
     <h2 id="comments-title">실제 샤오홍슈에서 달리고 있는 댓글</h2>
     <div class="reaction-stage">
       <div class="reaction-phone">
-        <video muted playsinline loop preload="none" poster="assets/ep05.jpg" src="assets/ep05.mp4" aria-label="EP.05 명현만 간장게장 영상"></video>
+        <video muted playsinline loop preload="none" poster="assets/ep05.jpg" src="assets/ep05.mp4" aria-label="EP.05 간장게장 무한리필 영상"></video>
       </div>
       <ol class="reactions" aria-label="샤오홍슈 댓글 원문과 한국어 해석">
         <li class="reaction">
@@ -955,7 +1080,7 @@ html:has(.package-scroll){overflow-anchor:none}
     <a class="comment-source" href="https://www.rednote.com/discovery/item/6b1b487a0000000019024ce4?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABUb3LUg52pFwfokohiCakvn4gg1bU0SgJpdn_Kg6ALWc=&amp;xsec_source=pc_share" target="_blank" rel="noopener">샤오홍슈에서 영상과 댓글 보기 ↗</a>
   </div>
 </section>
-<section id="contact" class="dark"><div class="wrap reveal"><div class="label">무료 상담</div><h2>샤오홍슈 마케팅 <em>33만 원</em>으로<br>준비하세요</h2><p>우리 매장에 샤오홍슈가 잘 맞을지 무료로 상담해 드립니다.</p><div class="actions"><a class="btn" href="https://open.kakao.com/o/swhGAl2i" target="_blank" rel="noopener">카카오톡으로 상담하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="textlink" href="tel:0508-4804-3905">전화 상담 0508-4804-3905</a></div><small>33만 원 VAT 포함 · 방문 촬영은 서울 지역에서만 진행</small></div></section>
+<section id="contact" class="dark"><div class="wrap reveal"><div class="label">무료 상담</div><h2><span class="contact-start">샤오홍슈 마케팅</span> <em>33만 원</em>으로 <span class="contact-end">준비하세요</span></h2><p>우리 매장에 샤오홍슈가 잘 맞을지 무료로 상담해 드립니다.</p><div class="actions"><a class="btn" href="https://open.kakao.com/o/swhGAl2i" target="_blank" rel="noopener">카카오톡으로 상담하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="textlink" href="tel:0508-4804-3905">전화 상담 0508-4804-3905</a></div><small>33만 원 VAT 포함 · 방문 촬영은 서울 지역에서만 진행</small></div></section>
 <section class="soft" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq-layout">
     <div>
@@ -1142,9 +1267,9 @@ if (!reduced.matches && 'IntersectionObserver' in window && 'ResizeObserver' in 
 let paused=reduced.matches,index=0,startX,visible=true;
 const films=all('.film'),pause=one('#pause');
 function playback(){schedule();
- all('video').forEach(v=>{
+ all('video:not(#rn-preview video)').forEach(v=>{
  const active=v.closest('.film')?v.parentElement.dataset.pos==='0'&&visible:v.dataset.visible==='true';
- if(active&&!paused&&!document.hidden&&!v.closest('.package-visual:not(.active)'))v.play().catch(()=>{});else v.pause();
+ if(active&&!paused&&!document.hidden&&!one("#rn-preview").open&&!v.closest(".rn-product:disabled"))v.play().catch(()=>{});else v.pause();
  });
  pause.textContent=paused?'▶':'Ⅱ';
  pause.setAttribute('aria-label',paused?'영상 재생':'영상 일시 정지');
@@ -1170,7 +1295,7 @@ const media=new IntersectionObserver(entries=>{
  for(const e of entries)if(e.target.matches('.deck'))visible=e.isIntersecting;else e.target.dataset.visible=e.isIntersecting;
  playback();
 },{threshold:.15});
-all('.deck,.sample video,.reaction-phone video,.pkg-films video').forEach(v=>media.observe(v));
+all('.deck,.sample video,.reaction-phone video,.rn-film video').forEach(v=>media.observe(v));
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(!e.isIntersecting)return;
  const el=e.target;el.classList.add('seen');reveal.unobserve(el);
@@ -1186,7 +1311,7 @@ if (!reduced.matches) {
     element.classList.add('reveal', 'text-entry');
     element.style.setProperty('--entry-delay', delay + 'ms');
   };
-  all('section .label, section h2, .package-heading p').forEach(element => {
+  all('section .label, section h2').forEach(element => {
     const delay = element.matches('.label') ? 0 : element.matches('h2') ? 75 : 150;
     addTextEntry(element, delay);
   });
@@ -1226,46 +1351,146 @@ const reactionObserver = new IntersectionObserver(entries => {
 }, {threshold: .28});
 reactions.forEach(reaction => reactionObserver.observe(reaction));
 const links=all('nav a'),bar=one('#progress');
-const packageTrack = one('.package-scroll');
-const packageFlow = one('.package-flow');
-const packageServices = all('#package .service');
-const packageVisuals = all('.package-visual');
-let currentPackageStep = -1;
-function packagePinTop() {
-  if (innerWidth <= 780) return 70;
-  return Math.max(78, (innerHeight - one('.package-services').offsetHeight + 70) / 2);
-}
-function updatePackageBoard() {
-  const pinTop = packagePinTop();
-  const distance = Math.max(0, pinTop - packageTrack.getBoundingClientRect().top);
-  const stepLength = innerHeight * .44;
-  const step = Math.min(packageServices.length - 1, Math.floor(distance / stepLength));
-  if (step === currentPackageStep) return;
-  currentPackageStep = step;
-  packageServices.forEach((service, index) => {
-    const active = index === step;
-    service.classList.toggle('active', active);
-    one('#' + service.querySelector('button').getAttribute('aria-controls')).hidden = !active;
-    service.querySelector('button').setAttribute('aria-expanded', String(active));
-    packageVisuals[index].classList.toggle('active', active);
-    packageVisuals[index].setAttribute('aria-hidden', String(!active));
-  });
-  playback();
-}
-new ResizeObserver(() => {
-  packageTrack.style.setProperty('--package-height', packageFlow.offsetHeight + 'px');
-}).observe(packageFlow);
-packageServices.forEach((service, index) => {
-  service.querySelector('button').addEventListener('click', () => {
-    const pinTop = packagePinTop();
-    const start = scrollY + packageTrack.getBoundingClientRect().top - pinTop;
-    scrollTo({top: start + innerHeight * .44 * (index + .08), behavior: 'instant'});
-  });
-});
 function scrollState(){
- updatePackageBoard();
+
  bar.style.transform='scaleX('+scrollY/(document.documentElement.scrollHeight-innerHeight)+')';
- links.forEach(a=>{let r=one(a.hash).getBoundingClientRect();a.classList.toggle('current',r.top<=135&&r.bottom>135 || a.hash==="#package"&&one("#pricing").getBoundingClientRect().top<=135&&one("#pricing").getBoundingClientRect().bottom>135)});
+ links.forEach(a=>{let r=one(a.hash).getBoundingClientRect();a.classList.toggle('current',r.top<=135&&r.bottom>135 || a.hash==="#about-rednote" && one("#why").getBoundingClientRect().top<=135 && one("#why").getBoundingClientRect().bottom>135 || a.hash==="#package"&&one("#pricing").getBoundingClientRect().top<=135&&one("#pricing").getBoundingClientRect().bottom>135)});
 }
 addEventListener('scroll',scrollState,{passive:true});addEventListener('resize',scrollState);scrollState();playback();
+// 검색부터 방문까지 한 차례 시연한 뒤 사용자가 선택한 장면을 유지한다.
+const journey = one('.rn-demo');
+const journeyFrames = all('.rn-frame');
+const journeyButtons = all('.rn-controls button');
+const journeyCaptions = [
+  '“서울에서 간장게장 어디서 먹지?”',
+  '“여기 간장게장집 괜찮다 가볼까?”',
+  '“여행 갈 때 보게 저장해 둬야지”',
+  '“저번에 저장해둔 간장게장집 가보자!”'
+];
+const journeyClips = [
+  {video:journeyFrames[0], start:0, end:.88},
+  {video:journeyFrames[1], start:1.16, end:2.93}
+];
+for (const {video, start, end} of journeyClips) {
+  video.addEventListener('timeupdate', () => {
+    if (video.currentTime >= end) video.currentTime = start;
+  });
+}
+let journeyIndex = 0;
+let journeyTimer;
+let journeyManual = false;
+let journeyVisible = false;
+
+function showJourney(index) {
+  clearTimeout(journeyTimer);
+  journeyIndex = index;
+  journeyFrames.forEach((frame, i) => {
+    frame.classList.toggle('is-current', index === i);
+    frame.setAttribute('aria-hidden', String(index !== i));
+    journeyButtons[i].setAttribute('aria-pressed', String(index === i));
+  });
+  one('#rn-caption').textContent = journeyCaptions[index];
+  for (const [i, clip] of journeyClips.entries()) {
+    clip.video.dataset.visible = String(index === i && journeyVisible);
+    if (index === i && clip.video.currentTime < clip.start) clip.video.currentTime = clip.start;
+  }
+  playback();
+  if (journeyVisible && !journeyManual && !reduced.matches && !paused && index < 3) {
+    journeyTimer = setTimeout(() => showJourney(index + 1), index === 1 ? 4000 : 2300);
+  }
+}
+journeyButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    journeyManual = true;
+    showJourney(index);
+    if (journeyClips[index] && paused) journeyClips[index].video.play().catch(() => {});
+  });
+});
+new IntersectionObserver(([entry]) => {
+  journeyVisible = entry.isIntersecting;
+  showJourney(journeyIndex);
+}, {threshold:.32}).observe(journey);
+pause.addEventListener('click', () => showJourney(journeyIndex));
+
+const products = one('.rn-products');
+const productButtons = all('.rn-product');
+const comparisonSwitch = all('.rn-switch button');
+const beforeExamples = [
+  ['메뉴 사진 한 장', '휴대폰에 담아 둔 음식 사진', ''],
+  ['계정 개설 전', '중국어 매장 소개가 필요해요', '아직 계정이 없어요'],
+  ['다음 영상 주제 고민', '무엇을 찍어야 할지 막막해요', '어떤 장면을 찍지?'],
+  ['중국어 글쓰기 고민', '게시글 작성이 어려워요', '중국어로 쓰려면?']
+];
+const productCopy = productButtons.map(button => [button.children[1].textContent, button.lastElementChild.textContent]);
+const productNote = one('.rn-notice');
+const afterNote = productNote.textContent;
+comparisonSwitch.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    const before = index === 0;
+    comparisonSwitch.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    products.dataset.state = before ? 'before' : 'after';
+    productNote.textContent = before ? '‘세팅 후’를 눌러 어떤 결과물을 받는지 확인하세요.' : afterNote;
+    productButtons.forEach((product, i) => {
+      const cover = product.firstElementChild;
+      const copy = before ? beforeExamples[i] : productCopy[i];
+      product.disabled = before;
+      product.children[1].textContent = copy[0];
+      product.lastElementChild.textContent = copy[1];
+      cover.querySelector('.rn-before-photo, .rn-empty')?.remove();
+      if (before) {
+        const sample = document.createElement(i === 0 ? 'img' : 'span');
+        if (i === 0) {
+          sample.className = 'rn-before-photo';
+          sample.src = 'assets/search-crab-table.jpg';
+          sample.alt = '간장게장 메뉴 사진';
+        } else {
+          sample.className = 'rn-empty';
+          sample.textContent = copy[2];
+        }
+        cover.append(sample);
+      }
+      if (!reduced.matches) cover.animate([{opacity:.35},{opacity:1}], {duration:320});
+    });
+    playback();
+  });
+});
+
+const preview = one('#rn-preview');
+const previewSets = all('.rn-preview-set');
+const previewMovie = preview.querySelector('video');
+const pager = preview.querySelector('.rn-pager');
+const [pageBack, pageForward] = pager.querySelectorAll('button');
+let previewPages = [];
+let pageIndex = 0;
+function displayPage(index) {
+  pageIndex = index;
+  previewPages.forEach((page, i) => page.hidden = i !== index);
+  pager.hidden = previewPages.length < 2;
+  pageBack.disabled = index === 0;
+  pageForward.disabled = index === previewPages.length - 1;
+  pager.querySelector('span').textContent = (index + 1) + ' / ' + previewPages.length;
+  preview.scrollTop = 0;
+}
+productButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    one('#rn-preview-title').textContent = productCopy[index][0];
+    previewSets.forEach((set, i) => set.hidden = i !== index);
+    previewPages = [...previewSets[index].children];
+    displayPage(0);
+    preview.showModal();
+    playback();
+    if (index === 0 && !reduced.matches) previewMovie.play().catch(() => {});
+  });
+});
+pageBack.onclick = () => displayPage(pageIndex - 1);
+pageForward.onclick = () => displayPage(pageIndex + 1);
+preview.querySelector('.rn-preview-top button').onclick = () => preview.close();
+preview.onclose = () => {
+  previewMovie.pause();
+  previewMovie.currentTime = 0;
+  playback();
+};
+preview.addEventListener('click', event => {
+  if (event.target === preview) preview.close();
+});
 </script></body></html>
