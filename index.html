@@ -167,7 +167,8 @@ section:not(.hero){padding:clamp(76px,9vw,146px) 0}h2{font-size:clamp(35px,4vw,5
 #pricing{display:flow-root;padding-top:0}
 #pricing .offer{display:flex;flex-direction:column;align-items:center;gap:22px;margin:0;padding:100px 0;text-align:center;background:transparent;border-radius:0}
 #pricing .offer .btn{margin-top:0}
-#pricing .offer h2 em{font-size:1.32em;white-space:nowrap}
+#pricing .offer h2 { font-size: clamp(32px, 3.6vw, 52px) }
+#pricing .offer h2 em { font-size: 1.84em; line-height: 1.1 }
 #pricing .price{font-size:clamp(42px,7vw,86px);line-height:1.15}
 @media(max-width:780px){.market-cost{margin-top:30px}}
 .visitor-question span{display:block}
@@ -478,7 +479,8 @@ section:not(.hero){padding:clamp(76px,9vw,146px) 0}h2{font-size:clamp(35px,4vw,5
 .rn-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
 .rn-controls button{border-top:3px solid var(--line);color:#676770;font-weight:700;padding:12px 0;transition:.25s}
 .rn-controls button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
-.rn-question{width:90%;margin:clamp(52px,6vw,88px) auto 0;text-align:center;font-weight:750;font-size:clamp(22px,2.4vw,36px);line-height:1.4;color:var(--ink)}
+section#about-rednote{--question-space:clamp(52px,6vw,88px);padding-bottom:var(--question-space)}
+.rn-question{width:90%;margin:var(--question-space) auto 0;text-align:center;font-weight:750;font-size:clamp(22px,2.4vw,36px);line-height:1.4;color:var(--ink)}
 .rn-question br{display:none}
 @media(prefers-reduced-motion:no-preference){
   .rn-analogy.seen div:first-child{animation:rn-join .75s backwards}
@@ -488,15 +490,34 @@ section:not(.hero){padding:clamp(76px,9vw,146px) 0}h2{font-size:clamp(35px,4vw,5
 @keyframes rn-join{from{opacity:0;transform:translateX(-18px)}}
 @keyframes rn-pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.12)}}
 /* 결과물 미리보기 */
-.rn-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:32px}
-.rn-package-title{color:#ff5367}
-.rn-includes{margin-top:12px;font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.04em;line-height:1.4}
-.rn-head .rn-includes{color:white}
-.rn-compare{display:grid;justify-items:center;gap:10px;flex:none}
-.rn-switch{display:flex;padding:4px;background:#353539;border-radius:32px}
-.rn-switch button{font-size:15px;font-weight:700;color:#d6d6db;padding:9px 24px;border-radius:26px;transition:.3s}
-.rn-switch button[aria-pressed=true]{background:white;color:var(--ink)}
-.rn-example{font-size:14px;line-height:1.4}
+.rn-head {
+  text-align: center;
+  margin-bottom: clamp(28px, 3.5vw, 52px);
+}
+.rn-head h2 {
+  font-size: clamp(32px, 4.95vw, 74px);
+  line-height: 1.16;
+  letter-spacing: -.06em;
+}
+.rn-head .rn-package-title {
+  margin-top: clamp(18px, 2vw, 30px);
+  color: #ff5367;
+  font-size: clamp(23px, 2.8vw, 42px);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.25;
+}
+.rn-head .rn-includes {
+  margin-top: 8px;
+  font-size: clamp(16px, 1.5vw, 22px);
+  color: #d4d4da;
+}
+.rn-head .rn-includes strong { color: white }
+@media (max-width: 780px) {
+  .rn-head h2 { font-size: clamp(29px, 8.8vw, 52px) }
+  .rn-head h2 span { display: block }
+  .rn-head .rn-package-title { font-size: clamp(22px, 6vw, 32px) }
+}
 .rn-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
 .rn-product{
   --inset:clamp(12px,1.18vw,18px);
@@ -517,7 +538,7 @@ section:not(.hero){padding:clamp(76px,9vw,146px) 0}h2{font-size:clamp(35px,4vw,5
 .rn-product>span:last-child{font-size:clamp(14px,1.18vw,17px);line-height:1.45;color:#585860;margin:6px 0 18px;text-wrap:balance}
 .rn-cover{order:1;margin-top:auto;display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate;background:#ececf0;border-radius:12px;width:100%;aspect-ratio:1/1;container-type:inline-size}
 .rn-cover:after{content:"↗";position:absolute;top:10px;right:10px;color:var(--ink);background:white;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-weight:700;font-size:18px;box-shadow:0 2px 10px #12122212;transition:color .25s,background .25s}
-.rn-film video,.rn-cover>.rn-before-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rn-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rn-film video{object-position:50% 60%}
 .rn-runtime{position:absolute;left:10px;top:10px;border-radius:20px;padding:6px 13px;font-size:12px;background:#151515c9;color:white}
 .rn-account{background:#f9dfdb}
@@ -535,21 +556,13 @@ section:not(.hero){padding:clamp(76px,9vw,146px) 0}h2{font-size:clamp(35px,4vw,5
 .rn-guide .rn-paper{background:#e91337;color:white;transform:rotate(6deg);box-shadow:0 5cqw 9cqw #62101b36,1.5cqw 1.5cqw #ffa4ae}
 .rn-guide b{font-size:8cqw}
 .rn-guide i{font:normal 42cqw/1 Arial}
-.rn-products[data-state=before] .rn-cover{background:#313135}
-.rn-products[data-state=before] .rn-cover>*:not(.rn-before-photo){display:none}
-.rn-products[data-state=before] .rn-cover:after{display:none}
-.rn-products .rn-product:disabled{cursor:default;background:#262629;color:white}
-.rn-product:disabled>strong:before{display:none}
-.rn-product:disabled>span:last-child{color:#c8c8cf}
-.rn-empty{position:absolute;inset:0;display:grid;place-items:center;color:#ceced5;font-size:clamp(16px,1.5vw,22px);font-weight:700}
-.rn-products[data-state=before] .rn-cover>.rn-empty{display:grid}
 #package .rn-notice{margin-top:24px;font-size:16px;text-align:center}
 @media(hover:hover){
   .rn-product:enabled:hover{transform:translateY(-6px)}
   .rn-product:enabled:hover .rn-cover:after{background:var(--red);color:#fff}
 }
 @media(prefers-reduced-motion:no-preference){
-  .rn-products.seen[data-state=after] .rn-product>strong:before{animation:rn-pop .36s .4s backwards}
+  .rn-products.seen .rn-product>strong:before{animation:rn-pop .36s .4s backwards}
   .rn-products.seen .rn-product{animation:rn-spread .68s cubic-bezier(.2,.76,.23,1) backwards}
   .rn-product:nth-child(1){--offset:30%}
   .rn-product:nth-child(2){--offset:12%;animation-delay:.08s!important}
@@ -582,25 +595,16 @@ body:has(#rn-preview[open]){overflow:hidden}
   .rn-product>strong{font-size:clamp(15px,4.35vw,24px)}
   .rn-product>span:last-child{font-size:clamp(12px,3.25vw,16px);margin:4px 0 12px}
   .rn-cover{aspect-ratio:1.14}
-  .rn-head{align-items:center}
   #package .rn-product{padding-top:var(--inset)}
   .rn-intro{gap:5%}
   .rn-screen{aspect-ratio:1/1.12}
 }
 @media(max-width:780px){
-  .rn-head{display:block;margin-bottom:16px}
   section#package{padding:clamp(44px,7vw,68px) 0}
-  .rn-compare{display:flex;align-items:center;justify-content:space-between;margin-top:24px;gap:4px}
-  .rn-example{font-size:clamp(12px,3.2vw,14px)}
-  .rn-switch{padding:3px}
-  .rn-switch button{font-size:clamp(12px,3.4vw,14px);padding:8px clamp(10px,3vw,20px)}
-  #package .rn-package-title{font-size:clamp(26px,8vw,42px)}
-  .rn-includes{font-size:clamp(16px,4.6vw,23px);margin-top:8px}
   .rn-products{gap:12px}
   .rn-cover{border-radius:10px}
   .rn-cover:after{top:6px;right:6px;width:23px;height:23px;font-size:14px}
   .rn-runtime{font-size:10px;top:6px;left:6px;padding:3px 8px}
-  .rn-empty{font-size:clamp(12px,3.5vw,18px)}
   #package .rn-notice{margin-top:18px;font-size:clamp(12px,3.5vw,14px)}
   .rn-intro{display:block}
   .rn-analogy{margin-top:26px}
@@ -615,12 +619,13 @@ body:has(#rn-preview[open]){overflow:hidden}
   .rn-question br{display:block}
   .rn-preview-body article{padding:18px}
 }
-#pricing .comparison-intro{text-align:center;margin:clamp(36px,6vw,80px) auto 24px}
+#pricing .comparison-intro{text-align:center;margin:100px auto}
 .comparison-intro h2 em{font-size:calc(1em + 8px)}
 .comparison-intro .cost-detail{margin-top:10px;font-size:clamp(17px,2.4vw,32px);font-weight:700}
 .comparison-intro .cost-amount{font-size:1.24em;white-space:nowrap;font-weight:800;line-height:1.05;letter-spacing:-.065em}
 .case-sales{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em;margin:6px 0;font-size:clamp(23px,3vw,46px);font-weight:800;line-height:1.25;letter-spacing:-.055em}
 .case-sales em{white-space:nowrap}
+.case-sales em:last-child{font-size:1.18em}
 .case-sales em:first-child,.case-sales span{color:var(--ink);font-size:.75em}
 .case-growth{font-size:clamp(14px,1.25vw,18px);font-weight:650}
 #season .season-intro{
@@ -658,20 +663,19 @@ body:has(#rn-preview[open]){overflow:hidden}
   .channel-script h3{font-size:clamp(18px,4.9vw,23px)}
   #contact h2 .contact-start{display:block}
   #contact h2 .contact-end{display:inline}
-  #pricing .offer h2{font-size:clamp(25px,8vw,35px)}
+  #pricing .offer h2 { font-size: clamp(22px, 7.1vw, 32px) }
   #pricing .offer h2 span{display:block}
   .season-prompt h2{font-size:clamp(20px,6.45vw,36px)}
 }
 @media(max-width:350px){
   .rn-products{gap:10px}
-  .rn-switch button{padding-inline:8px}
 }
 </style></head>
 <body id="top">
 <header><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#ed173b"/><path d="M26 10H15a4 4 0 0 0 0 8h6a4 4 0 0 1 0 8H10" stroke="white" stroke-width="4.6" stroke-linecap="round"/></svg>Seoul_Info</a><nav><a href="#about-rednote">샤오홍슈 소개</a><a href="#work">제작 사례</a><a href="#package">패키지·비용</a><a href="#process">진행 과정</a><a href="#faq">FAQ</a></nav><a class="btn" href="#contact">무료 상담 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div><div id="progress"></div></header>
 <main>
 <section class="hero"><div class="wrap intro"><div><h1><span class="hero-count-row"><span class="hero-count-caption"><span class="hero-tourists">중국인 관광객</span></span><em data-num="548">548</em><span class="hero-unit">만 명</span></span><span>사장님 매장엔</span><span>몇 명 왔나요?</span></h1><div class="label hero-source">출처 한국관광공사 · 2025년 방한 중국인</div><div class="actions"><a href="#contact" class="btn">무료 상담 신청 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="#about-rednote" class="textlink">샤오홍슈 소개 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
-<div class="deck" aria-label="서울 매장 영상 모음"><div class="stack"><div class="film" data-title="홍대 거리" data-pos="0"><video muted playsinline loop preload="none" poster="assets/hero-hongdae.jpg" src="assets/hero-hongdae.mp4"></video></div><div class="film" data-title="연희 에스프레소바" data-pos="1"><video muted playsinline loop preload="none" poster="assets/ep04.jpg" src="assets/ep04.mp4"></video></div><div class="film" data-title="간장게장 무한리필" data-pos="2"><video muted playsinline loop preload="none" poster="assets/ep05.jpg" src="assets/ep05.mp4"></video></div><div class="film" data-title="진향 짜장면" data-pos="3"><video muted playsinline loop preload="none" poster="assets/ep06.jpg" src="assets/ep06.mp4"></video></div></div><div class="controls"><button aria-label="이전 영상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><output>01 <span>/ 04</span></output><button aria-label="다음 영상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button id="pause" aria-label="영상 일시 정지">Ⅱ</button></div></div></div></section>
+<div class="deck" aria-label="서울 매장 영상 모음"><div class="stack"><div class="film" data-title="홍대 거리" data-pos="0"><video muted playsinline loop preload="none" poster="assets/hero-hongdae.jpg" src="assets/hero-hongdae.mp4"></video></div><div class="film" data-title="가마치통닭" data-pos="1"><video muted playsinline loop preload="none" poster="assets/ep07.jpg" src="assets/ep07.mp4"></video></div><div class="film" data-title="간장게장 무한리필" data-pos="2"><video muted playsinline loop preload="none" poster="assets/ep05.jpg" src="assets/ep05.mp4"></video></div><div class="film" data-title="진향 짜장면" data-pos="3"><video muted playsinline loop preload="none" poster="assets/ep06.jpg" src="assets/ep06.mp4"></video></div></div><div class="controls"><button aria-label="이전 영상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><output>01 <span>/ 04</span></output><button aria-label="다음 영상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button id="pause" aria-label="영상 일시 정지">Ⅱ</button></div></div></div></section>
 <section id="about-rednote" aria-labelledby="about-title">
   <div class="wrap rn-intro">
     <div>
@@ -714,7 +718,7 @@ body:has(#rn-preview[open]){overflow:hidden}
       </div>
     </div>
   </div>
-  <p class="rn-question reveal">한국 여행을 준비하는 손님에게<br> <em>우리 가게도 검색되고 있나요?</em></p>
+  <p class="rn-question reveal"><em>우리 가게도 검색되고 있나요?</em></p>
 </section>
 <section class="dark" id="why"><div class="wrap split">
 
@@ -814,9 +818,9 @@ body:has(#rn-preview[open]){overflow:hidden}
         <p>손님이 궁금해할 질문을 썸네일과 첫 장면에 담고, 영상 속에서 직접 답을 보여줍니다.</p>
       </div>
     </div>
-<div class="grid"><a class="sample reveal" href="https://www.rednote.com/discovery/item/6b0d6808000000001901f56a?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABMNgRZ3jy0EzdDzKIlXuom8J6526TL7KG_v_nQOF_CUs=&amp;xsec_source=pc_share" target="_blank" rel="noopener"><figure><video muted playsinline loop preload="none" poster="assets/ep04.jpg" src="assets/ep04.mp4"></video><figcaption><div><small>EP.04</small>연희 에스프레소바</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></figcaption></figure></a><a class="sample reveal" href="https://www.rednote.com/discovery/item/6b1b487a0000000019024ce4?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABUb3LUg52pFwfokohiCakvhjbQANtSWlTFevFNNJ3Jqs=&amp;xsec_source=pc_share" target="_blank" rel="noopener"><figure><video muted playsinline loop preload="none" poster="assets/ep05.jpg" src="assets/ep05.mp4"></video><figcaption><div><small>EP.05</small>간장게장 무한리필</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></figcaption></figure></a><a class="sample reveal" href="https://www.rednote.com/discovery/item/6b23f2870000000014013bdf?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABRnoBeN2wZLOOqe6ncHy-d4GAEjDBUo6UUC3qLOguP80=&amp;xsec_source=pc_share" target="_blank" rel="noopener"><figure><video muted playsinline loop preload="none" poster="assets/ep06.jpg" src="assets/ep06.mp4"></video><figcaption><div><small>EP.06</small>진향 짜장면</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></figcaption></figure></a></div>
+<div class="grid"><a class="sample reveal" href="https://www.rednote.com/discovery/item/6b2aadf900000000190263c8?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABPzNaHRaSuh6_LGDGY2aW8JTugkA_sOdA7_rVWv7-v8I=&amp;xsec_source=pc_share" target="_blank" rel="noopener"><figure><video muted playsinline loop preload="none" poster="assets/ep07.jpg" src="assets/ep07.mp4"></video><figcaption><div><small>EP.07</small>가마치통닭</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></figcaption></figure></a><a class="sample reveal" href="https://www.rednote.com/discovery/item/6b1b487a0000000019024ce4?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABUb3LUg52pFwfokohiCakvhjbQANtSWlTFevFNNJ3Jqs=&amp;xsec_source=pc_share" target="_blank" rel="noopener"><figure><video muted playsinline loop preload="none" poster="assets/ep05.jpg" src="assets/ep05.mp4"></video><figcaption><div><small>EP.05</small>간장게장 무한리필</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></figcaption></figure></a><a class="sample reveal" href="https://www.rednote.com/discovery/item/6b23f2870000000014013bdf?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABRnoBeN2wZLOOqe6ncHy-d4GAEjDBUo6UUC3qLOguP80=&amp;xsec_source=pc_share" target="_blank" rel="noopener"><figure><video muted playsinline loop preload="none" poster="assets/ep06.jpg" src="assets/ep06.mp4"></video><figcaption><div><small>EP.06</small>진향 짜장면</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></figcaption></figure></a></div>
     <div class="channel-stats" aria-label="영상별 공개 반응">
-      <p><b>EP.04 연희 에스프레소바</b>좋아요 25 · 저장 21 · 댓글 2</p>
+      <p><b>EP.07 가마치통닭</b></p>
       <p><b>EP.05 간장게장 무한리필</b>좋아요 약 2,600 · 저장 약 1,400 · 댓글 106</p>
       <p><b>EP.06 진향 짜장면</b>좋아요 158 · 저장 113 · 댓글 8</p>
     </div>
@@ -827,21 +831,12 @@ body:has(#rn-preview[open]){overflow:hidden}
 
 <section id="package" class="dark" aria-labelledby="handover-title">
   <div class="wrap">
-    <div class="rn-head">
-      <div>
-        <div class="label">서울인포</div>
-        <h2 class="rn-package-title" id="handover-title">샤오홍슈 스타트업 패키지</h2>
-        <p class="rn-includes">아래 <em>4가지 서비스</em>가 모두 포함됩니다</p>
-      </div>
-      <div class="rn-compare">
-        <p class="rn-example">가상 매장 ‘달보드레 게장’ 예시</p>
-        <div class="rn-switch" role="group" aria-label="패키지 적용 전후 비교">
-          <button aria-pressed="false">세팅 전</button>
-          <button aria-pressed="true">세팅 후</button>
-        </div>
-      </div>
+    <div class="rn-head reveal">
+      <h2>서울인포가 <span>중국 마케팅 도와드릴게요!</span></h2>
+      <p class="rn-package-title" id="handover-title">샤오홍슈 스타트업 패키지</p>
+      <p class="rn-includes">아래 <strong>4가지 서비스</strong>가 모두 포함됩니다</p>
     </div>
-    <div class="rn-products reveal" data-state="after">
+    <div class="rn-products reveal">
       <button class="rn-product" aria-haspopup="dialog">
         <span class="rn-cover rn-film">
           <video muted playsinline loop preload="none" src="assets/dalbodre-demo.mp4" poster="assets/search-crab-closeup.jpg" aria-label="중국어 자막 홍보 영상"></video>
@@ -858,7 +853,7 @@ body:has(#rn-preview[open]){overflow:hidden}
             <span class="rn-gallery"><img src="assets/search-crab-spicy.jpg" alt=""><img src="assets/search-crab-closeup.jpg" alt=""><img src="assets/search-crab-table.jpg" alt=""></span>
           </span>
         </span>
-        <strong>매장 공식 채널</strong><span>중국어 소개와 위치 등록</span>
+        <strong>매장 공식 채널 개설</strong><span>중국어 소개와 위치 등록</span>
       </button>
       <button class="rn-product" aria-haspopup="dialog">
         <span class="rn-cover rn-plan">
@@ -954,7 +949,7 @@ body:has(#rn-preview[open]){overflow:hidden}
         <tr><td>자체 운영 교육</td><td class="x">X</td><td class="x">X</td><td class="col-us"><span class="included" role="img" aria-label="포함">✓</span></td></tr>
         <tr class="total"><td>비용</td><td>100만 원~</td><td>300~500만 원</td><td class="col-us">33만 원</td></tr>
       </tbody>
-    </table><small>비교 예시이며 업체와 계약 범위에 따라 비용과 제공 항목이 달라질 수 있습니다.</small></details>
+    </table></details>
 <div class="offer reveal"><div><h2><span>이 모든 걸</span> <em>33만 원</em>에 해드립니다</h2><small>VAT 포함</small></div><a class="btn" href="#contact">우리 매장 상담하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></section>
 <section id="process"><div class="wrap"><div class="label">진행 과정</div><h2>미팅부터 계정 세팅 완료까지 <em>단, 3일</em></h2><div class="grid">
 <div class="day reveal" style="transition-delay:0s"><b>DAY 01</b><h3>전화 미팅·촬영 기획</h3><p>사장님과 통화한 뒤 매장의 강점을 분석하고 촬영 기획서와 대본을 작성합니다.</p></div><div class="day reveal" style="transition-delay:0.12s"><b>DAY 02</b><h3>방문 촬영·컨설팅</h3><p>대본에 맞춰 매장에서 연출·촬영하고 샤오홍슈 계정 운영 방법을 안내합니다.</p></div><div class="day reveal" style="transition-delay:0.24s"><b>DAY 03</b><h3>편집·영상 전달</h3><p>중국어 자막을 입힌 영상을 전달하고 Seoul_Info 채널에 공유합니다.</p></div></div></div></section>
@@ -1028,8 +1023,8 @@ body:has(#rn-preview[open]){overflow:hidden}
 
 
 <section class="dark" id="first-visitor"><div class="wrap reveal">
-  <h2>첫 손님이 찾아오는 길부터<br>만들어 보세요</h2>
-  <p>한국 여행을 준비하는 손님이 우리 가게를 찾아 저장할 수 있게 미리 준비하세요.</p>
+  <h2>처음은 함께 시작하고<br>이후엔 <em>AI로 직접 운영하세요</em></h2>
+  <p>AI로 중국어 게시글을 직접 만들면 운영 비용을 줄이면서 꾸준히 올릴 수 있습니다.</p>
 </div></section>
 <section id="comments" aria-labelledby="comments-title">
   <div class="wrap">
@@ -1269,7 +1264,7 @@ const films=all('.film'),pause=one('#pause');
 function playback(){schedule();
  all('video:not(#rn-preview video)').forEach(v=>{
  const active=v.closest('.film')?v.parentElement.dataset.pos==='0'&&visible:v.dataset.visible==='true';
- if(active&&!paused&&!document.hidden&&!one("#rn-preview").open&&!v.closest(".rn-product:disabled"))v.play().catch(()=>{});else v.pause();
+ if(active&&!paused&&!document.hidden&&!one("#rn-preview").open)v.play().catch(()=>{});else v.pause();
  });
  pause.textContent=paused?'▶':'Ⅱ';
  pause.setAttribute('aria-label',paused?'영상 재생':'영상 일시 정지');
@@ -1412,49 +1407,7 @@ new IntersectionObserver(([entry]) => {
 }, {threshold:.32}).observe(journey);
 pause.addEventListener('click', () => showJourney(journeyIndex));
 
-const products = one('.rn-products');
 const productButtons = all('.rn-product');
-const comparisonSwitch = all('.rn-switch button');
-const beforeExamples = [
-  ['메뉴 사진 한 장', '휴대폰에 담아 둔 음식 사진', ''],
-  ['계정 개설 전', '중국어 매장 소개가 필요해요', '아직 계정이 없어요'],
-  ['다음 영상 주제 고민', '무엇을 찍어야 할지 막막해요', '어떤 장면을 찍지?'],
-  ['중국어 글쓰기 고민', '게시글 작성이 어려워요', '중국어로 쓰려면?']
-];
-const productCopy = productButtons.map(button => [button.children[1].textContent, button.lastElementChild.textContent]);
-const productNote = one('.rn-notice');
-const afterNote = productNote.textContent;
-comparisonSwitch.forEach((button, index) => {
-  button.addEventListener('click', () => {
-    const before = index === 0;
-    comparisonSwitch.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    products.dataset.state = before ? 'before' : 'after';
-    productNote.textContent = before ? '‘세팅 후’를 눌러 어떤 결과물을 받는지 확인하세요.' : afterNote;
-    productButtons.forEach((product, i) => {
-      const cover = product.firstElementChild;
-      const copy = before ? beforeExamples[i] : productCopy[i];
-      product.disabled = before;
-      product.children[1].textContent = copy[0];
-      product.lastElementChild.textContent = copy[1];
-      cover.querySelector('.rn-before-photo, .rn-empty')?.remove();
-      if (before) {
-        const sample = document.createElement(i === 0 ? 'img' : 'span');
-        if (i === 0) {
-          sample.className = 'rn-before-photo';
-          sample.src = 'assets/search-crab-table.jpg';
-          sample.alt = '간장게장 메뉴 사진';
-        } else {
-          sample.className = 'rn-empty';
-          sample.textContent = copy[2];
-        }
-        cover.append(sample);
-      }
-      if (!reduced.matches) cover.animate([{opacity:.35},{opacity:1}], {duration:320});
-    });
-    playback();
-  });
-});
-
 const preview = one('#rn-preview');
 const previewSets = all('.rn-preview-set');
 const previewMovie = preview.querySelector('video');
@@ -1473,7 +1426,7 @@ function displayPage(index) {
 }
 productButtons.forEach((button, index) => {
   button.addEventListener('click', () => {
-    one('#rn-preview-title').textContent = productCopy[index][0];
+    one('#rn-preview-title').textContent = button.querySelector('strong').textContent;
     previewSets.forEach((set, i) => set.hidden = i !== index);
     previewPages = [...previewSets[index].children];
     displayPage(0);
