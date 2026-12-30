@@ -212,15 +212,53 @@ section:not(.hero){padding:clamp(76px,9vw,146px) 0}h2{font-size:clamp(35px,4vw,5
 #why .demo-place p{margin:5px 0 9px;color:#53535b;font-size:clamp(12px,1.1vw,15px);word-break:normal}
 .demo-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .demo-photos img{display:block;width:100%;height:auto;aspect-ratio:1.33;object-fit:cover;border-radius:8px}
-#case > .wrap{padding-inline-start:clamp(20px,5.2vw,76px)}
-#case .case-attribution{margin-top:8px}
-.case-list{list-style:none;padding:0;margin:42px 0 0}
-.case-row{padding:clamp(24px,4vw,52px) 0;border-top:1px solid var(--line)}
-.case-row:last-child{border-bottom:1px solid var(--line)}
-.case-row .label{margin-bottom:12px}
-.case-row .number{font-size:clamp(43px,5.8vw,86px)}
-.case-source{display:inline-block;margin-top:12px;color:#a80e33;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:780px){#case > .wrap{padding-inline-start:16px}.case-row>div+div{margin-top:24px}.case-list{margin-top:30px}}
+#case { padding: 0 }
+#case .wrap { padding-block: clamp(44px, 6vw, 88px) }
+#case h2 { text-align: center; font-size: clamp(30px, 3.65vw, 54px) }
+#case.is-pinned::after { content: ""; display: block; height: var(--case-travel) }
+#case.is-pinned .wrap { position: sticky; top: var(--case-top) }
+.case-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: clamp(32px, 4vw, 60px) auto 0;
+}
+.case-nav button {
+  padding: 14px 0;
+  color: #63636c;
+  border-bottom: 2px solid #d8d8df;
+  font-size: clamp(15px, 1.45vw, 21px);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  transition: color .3s, border-color .3s;
+}
+.case-nav button[aria-pressed=true] { color: var(--red); border-color: currentColor }
+.case-list { list-style: none; padding: 0; margin: 0 }
+.case-row { padding-top: clamp(38px, 5vw, 76px); align-items: center }
+.case-list.ready { display: grid }
+.case-list.ready .case-row { grid-area: 1 / 1; min-width: 0 }
+.case-row[aria-hidden=true] { visibility: hidden }
+.case-row h3 { font-size: clamp(25px, 2.7vw, 40px); line-height: 1.36; text-wrap: balance }
+.case-row h3+p { font-size: clamp(16px, 1.35vw, 20px); text-wrap: balance }
+.case-row .number { font-size: clamp(50px, 6.3vw, 94px); margin: 4px 0 10px }
+.case-row .case-result { border-left: 1px solid #d7d7df; padding-left: 9% }
+.case-result small { color: #64646c; text-wrap: balance }
+.case-attribution { margin-top: 6px }
+.case-source { display: inline-block; margin-top: 10px; color: #a80e33; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
+@media (max-width: 780px) {
+  .case-row { text-align: center; padding-top: 28px }
+  .case-row h3 { font-size: min(5.8vw, 29px) }
+
+  .case-row h3+p { margin-top: 12px; font-size: 15px }
+  .case-row .case-result { border: 0; padding: 0; margin-top: 26px }
+  .case-row .case-sales { justify-content: center; font-size: clamp(20px, 6vw, 32px) }
+  .case-result small { font-size: 13px; margin-top: 10px }
+  .case-nav button { font-size: clamp(13px, 3.65vw, 17px) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case-list.ready .case-row[aria-hidden=false] h3 { animation: copy-enter .5s ease-out backwards }
+  .case-list.ready .case-row[aria-hidden=false] h3+p { animation: copy-enter .5s .32s ease-out backwards }
+  .case-list.ready .case-row[aria-hidden=false] .case-result { animation: copy-enter .65s .85s ease-out backwards }
+}
 @media(min-width:781px){
   #cost .split{align-items:end}
   #cost .market-cost > div:last-child{align-items:end;padding-bottom:0}
@@ -768,18 +806,32 @@ body:has(#rn-preview[open]){overflow:hidden}
 </div></section>
 <section class="soft" id="case"><div class="wrap">
   <h2>다른 가게는 샤오홍슈로 얼마를 벌고 있을까요?</h2>
+  <div class="case-nav" role="group" aria-label="매장 사례 선택">
+    <button type="button" aria-controls="case-photo">01 홍대 사진관</button>
+    <button type="button" aria-controls="case-shop">02 제주 소품샵</button>
+    <button type="button" aria-controls="case-beef">03 강남 한우집</button>
+  </div>
   <ol class="case-list">
-    <li class="case-row split reveal">
-      <div><div class="label">01 · 홍대 사진관</div><h3>촬영 결과물을 올린 홍대의 한 사진관</h3><p>중국 손님들이 연예인 팬카페 문의로 몰렸습니다.</p></div>
-      <div><p>하루 매출</p><div class="number"><em data-num="250">250</em>만 원</div><p>별도 콘텐츠 제작비 <strong>0원</strong></p><small>개별 매장 사례입니다.</small><figure id="proof" hidden><img loading="lazy" alt="홍대 사진관 샤오홍슈 게시물과 매출 자료"><figcaption>홍대 사진관 사례 자료</figcaption></figure></div>
+    <li class="case-row split" id="case-photo">
+      <div>
+        <h3>제가 직접 운영한 홍대 사진관은<br>하루 매출 250만 원을 올렸습니다</h3>
+        <p>샤오홍슈에 촬영 결과물을 올린 뒤 중국 손님들의 연예인 팬카페 문의가 몰렸습니다.</p>
+      </div>
+      <div class="case-result"><p>하루 매출</p><div class="number"><em>250</em>만 원</div><p>별도 콘텐츠 제작비 <strong>0원</strong></p><small>개별 매장 사례입니다.</small><figure id="proof" hidden><img loading="lazy" alt="홍대 사진관 샤오홍슈 게시물과 매출 자료"><figcaption>홍대 사진관 사례 자료</figcaption></figure></div>
     </li>
-    <li class="case-row split reveal">
-      <div><div class="label">02 · 제주 칠성로 지하상가</div><h3>‘제주 기념품’으로 검색에 노출된 소품샵</h3><p>샤오홍슈 피드 광고와 검색 광고를 함께 집행했습니다. 매장 측은 샤오홍슈를 보고 찾아온 중국인 손님이 늘었다고 밝혔습니다.</p></div>
-      <div><p>광고 집행 이후 매출</p><div class="number"><em>2배</em> 이상</div><small>한국유튜브크리에이터교육센터 발표 기준. 비교 기간은 공개되지 않았습니다.</small><a class="case-source" href="https://www.sentv.co.kr/article/view/sentv202601020113?d=pc" target="_blank" rel="noopener">서울경제TV · 2026년 1월 2일 ↗</a></div>
+    <li class="case-row split" id="case-shop">
+      <div>
+        <h3>제주 소품샵은 광고를 시작한 뒤<br>매출이 2배 이상이 됐습니다</h3>
+        <p>칠성로 지하상가의 이 매장은 ‘제주 기념품’ 검색 광고와 샤오홍슈 피드 광고를 함께 진행했습니다.</p>
+      </div>
+      <div class="case-result"><p>광고 집행 이후 매출</p><div class="number"><em>2배</em> 이상</div><small>한국유튜브크리에이터교육센터 발표 기준. 비교 기간은 공개되지 않았습니다.</small><a class="case-source" href="https://www.sentv.co.kr/article/view/sentv202601020113?d=pc" target="_blank" rel="noopener">서울경제TV · 2026년 1월 2일 ↗</a></div>
     </li>
-    <li class="case-row split reveal">
-      <div><div class="label">03 · 서울 강남구청역</div><h3>샤오홍슈 체험단을 운영한 한우 식당</h3><p>샤오홍슈 체험단 마케팅 운영 기간에 매출이 상승했습니다.</p></div>
-      <div><p>2026년 4월 대비 7월 월매출</p><p class="case-sales"><em>7,769만 원</em> <span>→</span> <em>1억 3,022만 원</em></p><p class="case-growth">+67.6%</p><small>운영사의 POS 집계 기준으로, 두 채널을 함께 운영한 기간의 매장 전체 매출입니다.</small><small class="case-attribution">출처 퍼플페퍼 공개 사례</small></div>
+    <li class="case-row split" id="case-beef">
+      <div>
+        <h3>강남의 한우 식당은 석 달 만에<br>월매출 1억 원을 넘겼습니다</h3>
+        <p>강남구청역 인근 이 식당은 샤오홍슈 체험단과 따종디엔핑을 함께 운영했습니다.</p>
+      </div>
+      <div class="case-result"><p>2026년 4월 대비 7월 월매출</p><p class="case-sales"><em>7,769만 원</em> <span>→</span> <em>1억 3,022만 원</em></p><p class="case-growth">+67.6%</p><small>운영사의 POS 집계 기준으로, 두 채널을 함께 운영한 기간의 매장 전체 매출입니다.</small><small class="case-attribution">출처 퍼플페퍼 공개 사례</small></div>
     </li>
   </ol>
 </div></section>
@@ -1164,6 +1216,68 @@ if(caseImage){
  img.loading='eager';img.src=caseImage;
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+
+function setupCases() {
+  const section = one('#case');
+  const frame = one('#case .wrap');
+  const list = one('.case-list');
+  const rows = all('.case-row');
+  const buttons = all('.case-nav button');
+  let active = -1;
+  let top = 0;
+  let step = 0;
+
+  function show(index) {
+    if (index === active) return;
+    active = index;
+    rows.forEach((row, i) => {
+      row.setAttribute('aria-hidden', String(i !== index));
+      buttons[i].setAttribute('aria-pressed', String(i === index));
+    });
+  }
+
+  function followScroll() {
+    if (!step) return;
+    const distance = top - section.getBoundingClientRect().top;
+    const index = Math.max(0, Math.min(rows.length - 1, Math.floor(distance / step)));
+    if (active >= 0 || distance >= 0) show(index);
+  }
+
+  function layout() {
+    const header = one('header').offsetHeight;
+    const space = window.innerHeight - header;
+    const height = frame.offsetHeight;
+    top = header + Math.max(0, (space - height) / 2);
+    step = !reduced.matches && height <= space ? Math.round(space * .62) : 0;
+    section.style.setProperty('--case-top', top + 'px');
+    section.style.setProperty('--case-travel', step * rows.length + 'px');
+    section.classList.toggle('is-pinned', step > 0);
+    followScroll();
+  }
+
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      if (step) {
+        const start = window.scrollY + section.getBoundingClientRect().top - top;
+        window.scrollTo({top: start + (index + .4) * step, behavior: 'instant'});
+      }
+      show(index);
+    });
+  });
+  rows.forEach(row => row.setAttribute('aria-hidden', 'true'));
+  list.classList.add('ready');
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    if (active < 0) show(0);
+    observer.disconnect();
+  }, {threshold: .25}).observe(list);
+  window.addEventListener('scroll', followScroll, {passive: true});
+  window.addEventListener('resize', layout);
+  reduced.addEventListener('change', layout);
+  new ResizeObserver(layout).observe(frame);
+  layout();
+}
+setupCases();
 const holidayStart = Date.parse('2027-02-05T00:00:00+09:00');
 const holidayEnd = Date.parse('2027-02-14T00:00:00+09:00');
 const dayLength = 86400000;
